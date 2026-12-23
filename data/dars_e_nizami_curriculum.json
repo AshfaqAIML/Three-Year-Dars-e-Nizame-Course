@@ -1,0 +1,1610 @@
+{
+  "$schema_version": "1.0.0",
+  "program": {
+    "id": "dars-e-nizami-3yr-hanafi-barelvi",
+    "title": "3-Year Intensive Dars-e-Nizami (Hanafi-Barelvi Curriculum)",
+    "tradition": "Ahl-e-Sunnat wal-Jama'at (Hanafi Fiqh / Maturidi Aqeedah)",
+    "reference_boards": [
+      "Al-Jamiatul Ashrafia (Mubarakpur)",
+      "Manzar-e-Islam (Bareilly)",
+      "Tanzeem-ul-Madaris Ahl-e-Sunnat",
+      "Kanz-ul-Madaris (Dawat-e-Islami)"
+    ],
+    "duration_years": 3,
+    "total_semesters": 6,
+    "total_books": 35,
+    "recommended_weekly_hours": 16,
+    "pdf_base_path": "/books",
+    "status_enum": [
+      "not_started",
+      "in_progress",
+      "revision",
+      "completed"
+    ]
+  },
+  "sources_directory": [
+    {
+      "id": "dawateislami",
+      "name": "Dawat-e-Islami Online Books Library",
+      "url": "https://www.dawateislami.net/bookslibrary/",
+      "notes": "Al-Madina-tul-Ilmiyyah typeset PDFs, Bahar-e-Shariat, Kanz-ul-Iman, Sirat-ul-Jinan"
+    },
+    {
+      "id": "kanz-ul-madaris",
+      "name": "Kanz-ul-Madaris Board Library",
+      "url": "https://kanz-ul-madaris.org/page-books",
+      "notes": "Official Darsi Kutub organized by class and board syllabus"
+    },
+    {
+      "id": "tanzeem-ul-madaris",
+      "name": "Tanzeem-ul-Madaris Library",
+      "url": "https://www.tanzeemulmadaris.com/",
+      "notes": "Stage-wise syllabus PDFs (Aamma to Aalmia) and past exam papers"
+    },
+    {
+      "id": "darsenizamipdf",
+      "name": "Dars-e-Nizami PDF Archive",
+      "url": "https://darsenizamipdf.com/",
+      "notes": "Aggregated classical Arabic Mutun and Urdu Shuruhat"
+    }
+  ],
+  "years": [
+    {
+      "year": 1,
+      "slug": "year-1",
+      "title": "Year 1: Linguistic Foundation, Basic Fiqh & Sunni Aqeedah",
+      "equivalent_stage": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+      "study_ratio": {
+        "fann_tools_pct": 60,
+        "maqsad_core_pct": 40
+      },
+      "semesters": [
+        {
+          "semester": 1,
+          "slug": "semester-1",
+          "title": "Semester 1 (Months 1-6)",
+          "books": [
+            {
+              "id": "y1-s1-sarf-nisab",
+              "order": 1,
+              "subject": "Sarf",
+              "subject_slug": "sarf",
+              "title": "Nisab-us-Sarf / Meezan-us-Sarf & Munsha'ib",
+              "arabic_title": "نصاب الصرف / میزان الصرف و منشعب",
+              "author": "Al-Madina-tul-Ilmiyyah / Classical",
+              "role": "core_matn",
+              "darul_uloom_stage": "Ula (Aamma 1)",
+              "focus": "Verb patterns, conjugations (gardaan), and root derivation",
+              "recommended_sources": [
+                "dawateislami",
+                "kanz-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-1/sarf/nisab-us-sarf-matn.pdf",
+                  "external_url": "",
+                  "language": "ur-ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil-us-Sarf / Mirat-us-Sarf",
+                  "file_path": "/books/year-1/semester-1/sarf/nisab-us-sarf-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [
+                  {
+                    "title": "Nisab-us-Sarf Complete Dars Playlist",
+                    "teacher": "",
+                    "platform": "youtube",
+                    "url": "",
+                    "total_lessons": null
+                  }
+                ],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s1-nahw-khulasat",
+              "order": 2,
+              "subject": "Nahw",
+              "subject_slug": "nahw",
+              "title": "Khulasat-un-Nahw (Parts 1-2) / Nahw Mir",
+              "arabic_title": "خلاصۃ النحو / نحو میر",
+              "author": "Al-Madina-tul-Ilmiyyah / Mir Sayyid Sharif Jurjani",
+              "role": "core_matn",
+              "darul_uloom_stage": "Ula (Aamma 1)",
+              "focus": "Sentence structure, case endings (i'rab), and grammatical governors",
+              "recommended_sources": [
+                "dawateislami",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-1/nahw/khulasat-un-nahw-matn.pdf",
+                  "external_url": "",
+                  "language": "ur-ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Ashraf-un-Nahw / Tashil Nahw Mir",
+                  "file_path": "/books/year-1/semester-1/nahw/khulasat-un-nahw-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [
+                  {
+                    "title": "Khulasat-un-Nahw Complete Dars Playlist",
+                    "teacher": "",
+                    "platform": "youtube",
+                    "url": "",
+                    "total_lessons": null
+                  }
+                ],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s1-arabic-faiz1",
+              "order": 3,
+              "subject": "Arabic",
+              "subject_slug": "arabic",
+              "title": "Faiz-ul-Adab (Part 1)",
+              "arabic_title": "فیض الادب (حصہ اول)",
+              "author": "Maulana Muhammad Faiz Ahmad Owaisi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Ula (Aamma 1)",
+              "focus": "Vocabulary building and simple Arabic-to-Urdu translation",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-1/arabic/faiz-ul-adab-1-matn.pdf",
+                  "external_url": "",
+                  "language": "ar-ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Sharh Faiz-ul-Adab (Part 1)",
+                  "file_path": "/books/year-1/semester-1/arabic/faiz-ul-adab-1-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s1-fiqh-bahar",
+              "order": 4,
+              "subject": "Fiqh",
+              "subject_slug": "fiqh",
+              "title": "Bahar-e-Shariat (Parts 1-4) / Qanoon-e-Shariat",
+              "arabic_title": "بہار شریعت (حصہ 1 تا 4)",
+              "author": "Sadr-ush-Shariah Mufti Amjad Ali Azami",
+              "role": "core_matn",
+              "darul_uloom_stage": "Ula (Aamma 1)",
+              "focus": "Practical Hanafi rulings on purity, prayer, fasting, and Zakat",
+              "recommended_sources": [
+                "dawateislami"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-1/fiqh/bahar-e-shariat-vol1.pdf",
+                  "external_url": "",
+                  "language": "ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Qanoon-e-Shariat (Companion Quick Reference)",
+                  "file_path": "/books/year-1/semester-1/fiqh/qanoon-e-shariat.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s1-aqeedah-tamhid",
+              "order": 5,
+              "subject": "Aqeedah",
+              "subject_slug": "aqeedah",
+              "title": "Tamhid-e-Iman & Bahar-e-Shariat (Part 1)",
+              "arabic_title": "تمہیدِ ایمان",
+              "author": "Imam Ahmad Raza Khan / Mufti Amjad Ali Azami",
+              "role": "core_matn",
+              "darul_uloom_stage": "Ula (Aamma 1)",
+              "focus": "Core Ahl-e-Sunnat Maturidi creed and foundational beliefs",
+              "recommended_sources": [
+                "dawateislami"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-1/aqeedah/tamhid-e-iman.pdf",
+                  "external_url": "",
+                  "language": "ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Bahar-e-Shariat Part 1 (Aqaid)",
+                  "file_path": "/books/year-1/semester-1/aqeedah/bahar-e-shariat-part1-aqaid.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s1-tajweed-khulasat",
+              "order": 6,
+              "subject": "Tajweed",
+              "subject_slug": "tajweed",
+              "title": "Khulasat-ut-Tajweed / Qanoon-e-Tajweed",
+              "arabic_title": "خلاصۃ التجوید",
+              "author": "Al-Madina-tul-Ilmiyyah / Traditional",
+              "role": "core_matn",
+              "darul_uloom_stage": "Ula (Aamma 1)",
+              "focus": "Articulation points (makharij) and rules of Quranic recitation",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "dawateislami"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-1/tajweed/khulasat-ut-tajweed.pdf",
+                  "external_url": "",
+                  "language": "ur-ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Qanoon-e-Tajweed",
+                  "file_path": "/books/year-1/semester-1/tajweed/qanoon-e-tajweed.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            }
+          ]
+        },
+        {
+          "semester": 2,
+          "slug": "semester-2",
+          "title": "Semester 2 (Months 7-12)",
+          "books": [
+            {
+              "id": "y1-s2-sarf-ilm-seghah",
+              "order": 7,
+              "subject": "Sarf",
+              "subject_slug": "sarf",
+              "title": "Ilm-us-Seghah",
+              "arabic_title": "علم الصیغہ",
+              "author": "Maulana Inayat Ahmad Kakorwi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thaniya (Aamma 2)",
+              "focus": "Advanced irregular verbs (ta'lilat) and morphological anomalies",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-2/sarf/ilm-us-seghah-matn.pdf",
+                  "external_url": "",
+                  "language": "ar-ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Ashraf-us-Seghah / Khulasah Ilm-us-Seghah",
+                  "file_path": "/books/year-1/semester-2/sarf/ilm-us-seghah-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s2-nahw-hidayat",
+              "order": 8,
+              "subject": "Nahw",
+              "subject_slug": "nahw",
+              "title": "Sharh Mi'at Amil & Hidayat-un-Nahw",
+              "arabic_title": "شرح مائۃ عامل و ہدایۃ النحو",
+              "author": "Imam Abd al-Qahir al-Jurjani / Abu Hayyan",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thaniya (Aamma 2)",
+              "focus": "First complete Arabic grammar text; mastery of the 100 grammatical governors",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-2/nahw/hidayat-un-nahw-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Al-Bashir-ul-Kamil & Irshad-un-Nahw",
+                  "file_path": "/books/year-1/semester-2/nahw/hidayat-un-nahw-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s2-arabic-faiz2",
+              "order": 9,
+              "subject": "Arabic",
+              "subject_slug": "arabic",
+              "title": "Faiz-ul-Adab (Part 2)",
+              "arabic_title": "فیض الادب (حصہ دوم)",
+              "author": "Maulana Muhammad Faiz Ahmad Owaisi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thaniya (Aamma 2)",
+              "focus": "Intermediate Arabic prose reading and translation",
+              "recommended_sources": [
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-2/arabic/faiz-ul-adab-2-matn.pdf",
+                  "external_url": "",
+                  "language": "ar-ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Sharh Faiz-ul-Adab (Part 2)",
+                  "file_path": "/books/year-1/semester-2/arabic/faiz-ul-adab-2-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s2-seerah-mustafa",
+              "order": 10,
+              "subject": "Seerah",
+              "subject_slug": "seerah",
+              "title": "Seerat-e-Mustafa",
+              "arabic_title": "سیرتِ مصطفیٰ ﷺ",
+              "author": "Allama Abdul Mustafa Azami",
+              "role": "sharh_companion",
+              "darul_uloom_stage": "Thaniya (Aamma 2)",
+              "focus": "Prophetic biography from an authentic Sunni Hanafi perspective",
+              "recommended_sources": [
+                "dawateislami"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-2/seerah/seerat-e-mustafa.pdf",
+                  "external_url": "",
+                  "language": "ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "",
+                  "file_path": "",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s2-fiqh-noor-ul-idah",
+              "order": 11,
+              "subject": "Fiqh",
+              "subject_slug": "fiqh",
+              "title": "Noor-ul-Idah",
+              "arabic_title": "نور الایضاح",
+              "author": "Imam Hasan ash-Shurunbulali",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thaniya (Aamma 2)",
+              "focus": "First classical Arabic Hanafi matn covering Ibadat (worship)",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-2/fiqh/noor-ul-idah-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Al-Falah / Tanwir-ul-Idah",
+                  "file_path": "/books/year-1/semester-2/fiqh/noor-ul-idah-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s2-mantiq-taysir",
+              "order": 12,
+              "subject": "Mantiq",
+              "subject_slug": "mantiq",
+              "title": "Taysir-ul-Mantiq / Nisab-ul-Mantiq",
+              "arabic_title": "تیسیر المنطق / نصاب المنطق",
+              "author": "Classical / Al-Madina-tul-Ilmiyyah",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thaniya (Aamma 2)",
+              "focus": "Essential logical terminology used in Usul al-Fiqh and Kalam",
+              "recommended_sources": [
+                "dawateislami",
+                "kanz-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-2/mantiq/nisab-ul-mantiq-matn.pdf",
+                  "external_url": "",
+                  "language": "ur-ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil-ul-Mantiq",
+                  "file_path": "/books/year-1/semester-2/mantiq/nisab-ul-mantiq-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y1-s2-tafsir-kanz-1-10",
+              "order": 13,
+              "subject": "Tafsir",
+              "subject_slug": "tafsir",
+              "title": "Kanz-ul-Iman + Khazain-ul-Irfan / Sirat-ul-Jinan (Juz 1-10)",
+              "arabic_title": "کنز الایمان مع خزائن العرفان / صراط الجنان (پارہ 1 تا 10)",
+              "author": "Imam Ahmad Raza Khan / Allama Naeemuddin / Mufti Qasim Attari",
+              "role": "tafsir_reference",
+              "darul_uloom_stage": "Aamma 2",
+              "focus": "Quran translation and brief exegesis (first third)",
+              "recommended_sources": [
+                "dawateislami"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-1/semester-2/tafsir/kanz-ul-iman-juz-01-10.pdf",
+                  "external_url": "",
+                  "language": "ar-ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Sirat-ul-Jinan (Vols 1-3)",
+                  "file_path": "/books/year-1/semester-2/tafsir/sirat-ul-jinan-juz-01-10.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2,
+      "slug": "year-2",
+      "title": "Year 2: Classical Arabic Texts, Hanafi Jurisprudence & Principles",
+      "equivalent_stage": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+      "study_ratio": {
+        "fann_tools_pct": 45,
+        "maqsad_core_pct": 55
+      },
+      "semesters": [
+        {
+          "semester": 3,
+          "slug": "semester-3",
+          "title": "Semester 3 (Months 13-18)",
+          "books": [
+            {
+              "id": "y2-s3-nahw-kafiyah",
+              "order": 14,
+              "subject": "Nahw",
+              "subject_slug": "nahw",
+              "title": "Al-Kafiyah",
+              "arabic_title": "الکافیہ فی النحو",
+              "author": "Imam Ibn al-Hajib",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thalitha (Khassa 1)",
+              "focus": "Classical higher syntax; trains analytical reading of dense Arabic prose",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-3/nahw/al-kafiyah-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Al-Wafiyah / Hashiyah Kafiyah",
+                  "file_path": "/books/year-2/semester-3/nahw/al-kafiyah-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s3-fiqh-quduri",
+              "order": 15,
+              "subject": "Fiqh",
+              "subject_slug": "fiqh",
+              "title": "Mukhtasar al-Quduri (Complete)",
+              "arabic_title": "مختصر القدوری",
+              "author": "Imam Abu al-Husayn al-Quduri",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thalitha (Khassa 1)",
+              "focus": "Core Hanafi legal manual spanning worship, trade, marriage, and penal law",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-3/fiqh/mukhtasar-al-quduri-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Zeenat-ul-Quduri / Tashil-ul-Quduri",
+                  "file_path": "/books/year-2/semester-3/fiqh/mukhtasar-al-quduri-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s3-usul-shashi",
+              "order": 16,
+              "subject": "Usul al-Fiqh",
+              "subject_slug": "usul-al-fiqh",
+              "title": "Usul ash-Shashi",
+              "arabic_title": "اصول الشاشی",
+              "author": "Imam Nizamuddin ash-Shashi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thalitha (Khassa 1)",
+              "focus": "Entry-level Hanafi legal theory (categories of words, commands, Sunnah, Qiyas)",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-3/usul-al-fiqh/usul-ash-shashi-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Ahsan-ul-Hawashi / Tashil-ul-Usul",
+                  "file_path": "/books/year-2/semester-3/usul-al-fiqh/usul-ash-shashi-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s3-hadith-nawawi",
+              "order": 17,
+              "subject": "Hadith",
+              "subject_slug": "hadith",
+              "title": "Arba'in an-Nawawi & Riyad-us-Salihin (Selected)",
+              "arabic_title": "الاربعین النوویہ و ریاض الصالحین",
+              "author": "Imam an-Nawawi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thalitha (Khassa 1)",
+              "focus": "Core prophetic traditions on character, spirituality, and practice",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-3/hadith/riyad-us-salihin-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Urdu Sharh Arba'in & Riyad-us-Salihin",
+                  "file_path": "/books/year-2/semester-3/hadith/riyad-us-salihin-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s3-mantiq-mirqat",
+              "order": 18,
+              "subject": "Mantiq",
+              "subject_slug": "mantiq",
+              "title": "Mirqat & Sharh Tahdhib (Selected)",
+              "arabic_title": "مرقاۃ و شرح تہذیب",
+              "author": "Allama Fazl-e-Imam Khairabadi / Allama Yazdi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Thalitha (Khassa 1)",
+              "focus": "Syllogisms, definitions, and deductive reasoning",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-3/mantiq/mirqat-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Miftah-ul-Mirqat / Tashil-ul-Tahdhib",
+                  "file_path": "/books/year-2/semester-3/mantiq/mirqat-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s3-tafsir-kanz-11-20",
+              "order": 19,
+              "subject": "Tafsir",
+              "subject_slug": "tafsir",
+              "title": "Kanz-ul-Iman + Khazain-ul-Irfan / Sirat-ul-Jinan (Juz 11-20)",
+              "arabic_title": "کنز الایمان مع صراط الجنان (پارہ 11 تا 20)",
+              "author": "Imam Ahmad Raza Khan / Mufti Qasim Attari",
+              "role": "tafsir_reference",
+              "darul_uloom_stage": "Khassa 1",
+              "focus": "Quran translation and commentary (second third)",
+              "recommended_sources": [
+                "dawateislami"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-3/tafsir/kanz-ul-iman-juz-11-20.pdf",
+                  "external_url": "",
+                  "language": "ar-ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Sirat-ul-Jinan (Vols 4-6)",
+                  "file_path": "/books/year-2/semester-3/tafsir/sirat-ul-jinan-juz-11-20.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            }
+          ]
+        },
+        {
+          "semester": 4,
+          "slug": "semester-4",
+          "title": "Semester 4 (Months 19-24)",
+          "books": [
+            {
+              "id": "y2-s4-nahw-sharh-jami",
+              "order": 20,
+              "subject": "Nahw",
+              "subject_slug": "nahw",
+              "title": "Sharh al-Jami (Selected Core Chapters)",
+              "arabic_title": "شرح الجامی (الفوائد الضیائیہ)",
+              "author": "Mulla Abdur Rahman Jami",
+              "role": "sharh_companion",
+              "darul_uloom_stage": "Rabi'a (Khassa 2)",
+              "focus": "Capstone classical syntax commentary on Al-Kafiyah",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-4/nahw/sharh-al-jami-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Al-Nami / Urdu Sharh al-Jami",
+                  "file_path": "/books/year-2/semester-4/nahw/sharh-al-jami-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s4-balaghah-duroos",
+              "order": 21,
+              "subject": "Balaghah",
+              "subject_slug": "balaghah",
+              "title": "Duroos-ul-Balaghah",
+              "arabic_title": "دروس البلاغہ",
+              "author": "Hifni Nasif et al.",
+              "role": "core_matn",
+              "darul_uloom_stage": "Rabi'a (Khassa 2)",
+              "focus": "Foundational Arabic rhetoric (Ma'ani, Bayan, Badi')",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-4/balaghah/duroos-ul-balaghah-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil-ul-Balaghah",
+                  "file_path": "/books/year-2/semester-4/balaghah/duroos-ul-balaghah-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s4-fiqh-kanz-wiqayah",
+              "order": 22,
+              "subject": "Fiqh",
+              "subject_slug": "fiqh",
+              "title": "Kanz-ud-Daqa'iq / Sharh al-Wiqayah (Vols. 1-2)",
+              "arabic_title": "کنز الدقائق / شرح الوقایہ",
+              "author": "Imam Hafizuddin an-Nasafi / Sadr-ush-Shariah al-Asghar",
+              "role": "core_matn",
+              "darul_uloom_stage": "Rabi'a (Khassa 2)",
+              "focus": "Authoritative Hanafi relied-upon positions (mufta bihi opinions)",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "kanz-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-4/fiqh/kanz-ud-daqaiq-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Ahsan-ul-Haqa'iq / Zafar-ul-Wiqayah",
+                  "file_path": "/books/year-2/semester-4/fiqh/kanz-ud-daqaiq-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s4-usul-nur-ul-anwar",
+              "order": 23,
+              "subject": "Usul al-Fiqh",
+              "subject_slug": "usul-al-fiqh",
+              "title": "Nur-ul-Anwar (Kitabullah & Sunnah)",
+              "arabic_title": "نور الانوار فی شرح المنار",
+              "author": "Mulla Ahmad Jiwan",
+              "role": "core_matn",
+              "darul_uloom_stage": "Rabi'a (Khassa 2)",
+              "focus": "Deep Hanafi jurisprudence methodology (standard across Indian & Pakistani madrasas)",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-4/usul-al-fiqh/nur-ul-anwar-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil Nur-ul-Anwar / Qamar-ul-Aqmar",
+                  "file_path": "/books/year-2/semester-4/usul-al-fiqh/nur-ul-anwar-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s4-usul-hadith-nukhbah",
+              "order": 24,
+              "subject": "Usul al-Hadith",
+              "subject_slug": "usul-al-hadith",
+              "title": "Sharh Nukhbat-ul-Fikr",
+              "arabic_title": "شرح نخبۃ الفکر",
+              "author": "Hafiz Ibn Hajar al-Asqalani",
+              "role": "core_matn",
+              "darul_uloom_stage": "Khamisa (Aliya 1)",
+              "focus": "Hadith authentication, chain grading (isnad), and narrator criticism",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-4/usul-al-hadith/sharh-nukhbat-ul-fikr-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tuhfat-ud-Durar / Bahjat-un-Nazar",
+                  "file_path": "/books/year-2/semester-4/usul-al-hadith/sharh-nukhbat-ul-fikr-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s4-faraid-siraji",
+              "order": 25,
+              "subject": "Fiqh (Fara'id)",
+              "subject_slug": "faraid",
+              "title": "As-Siraji fi al-Mirath",
+              "arabic_title": "السراجی فی المیراث",
+              "author": "Imam Sirajuddin as-Sajawandi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Khamisa (Aliya 1)",
+              "focus": "Islamic estate division and mathematical share calculation",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-4/faraid/as-siraji-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil-us-Siraji",
+                  "file_path": "/books/year-2/semester-4/faraid/as-siraji-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y2-s4-tafsir-kanz-21-30",
+              "order": 26,
+              "subject": "Tafsir",
+              "subject_slug": "tafsir",
+              "title": "Kanz-ul-Iman + Khazain-ul-Irfan / Sirat-ul-Jinan (Juz 21-30)",
+              "arabic_title": "کنز الایمان مع صراط الجنان (پارہ 21 تا 30)",
+              "author": "Imam Ahmad Raza Khan / Mufti Qasim Attari",
+              "role": "tafsir_reference",
+              "darul_uloom_stage": "Khassa 2",
+              "focus": "Completion of full Quran translation and commentary",
+              "recommended_sources": [
+                "dawateislami"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-2/semester-4/tafsir/kanz-ul-iman-juz-21-30.pdf",
+                  "external_url": "",
+                  "language": "ar-ur",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Sirat-ul-Jinan (Vols 7-10)",
+                  "file_path": "/books/year-2/semester-4/tafsir/sirat-ul-jinan-juz-21-30.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 3,
+      "slug": "year-3",
+      "title": "Year 3: Advanced Tafsir, Hadith Mastery, High Fiqh & Kalam",
+      "equivalent_stage": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+      "study_ratio": {
+        "fann_tools_pct": 30,
+        "maqsad_core_pct": 70
+      },
+      "semesters": [
+        {
+          "semester": 5,
+          "slug": "semester-5",
+          "title": "Semester 5 (Months 25-30)",
+          "books": [
+            {
+              "id": "y3-s5-tafsir-jalalayn",
+              "order": 27,
+              "subject": "Tafsir",
+              "subject_slug": "tafsir",
+              "title": "Tafsir al-Jalalayn (Vols. 1-2)",
+              "arabic_title": "تفسیر الجلالین",
+              "author": "Imam Jalaluddin al-Mahalli & Imam as-Suyuti",
+              "role": "core_matn",
+              "darul_uloom_stage": "Sadisa (Aliya 2)",
+              "focus": "Concise classical Arabic exegesis of the Quran",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-5/tafsir/tafsir-al-jalalayn-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Kamalayn / Jamalayn Urdu Sharh",
+                  "file_path": "/books/year-3/semester-5/tafsir/tafsir-al-jalalayn-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y3-s5-usul-tafsir-tibyan",
+              "order": 28,
+              "subject": "Usul al-Tafsir",
+              "subject_slug": "usul-al-tafsir",
+              "title": "At-Tibyan fi Ulum al-Quran / Al-Fawz al-Kabir (Selected)",
+              "arabic_title": "التبیان فی علوم القرآن / الفوز الکبیر",
+              "author": "Sheikh Muhammad Ali as-Sabuni / Shah Waliullah",
+              "role": "core_matn",
+              "darul_uloom_stage": "Sadisa (Aliya 2)",
+              "focus": "Principles of Quranic sciences, abrogation, and modes of revelation",
+              "recommended_sources": [
+                "darsenizamipdf",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-5/usul-al-tafsir/at-tibyan-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Urdu Sharh At-Tibyan / Al-Fawz al-Kabir",
+                  "file_path": "/books/year-3/semester-5/usul-al-tafsir/at-tibyan-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y3-s5-fiqh-hidayah",
+              "order": 29,
+              "subject": "Fiqh",
+              "subject_slug": "fiqh",
+              "title": "Al-Hidayah (Vol. 1 Ibadat & Vol. 2 Core Chapters)",
+              "arabic_title": "الہدایہ",
+              "author": "Imam Burhanuddin al-Marghinani",
+              "role": "core_matn",
+              "darul_uloom_stage": "Aliya 2 / Mawquf Alayh",
+              "focus": "Summit of Hanafi syllabus; scriptural proofs and inter-madhhab debates",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-5/fiqh/al-hidayah-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Ashraf-ul-Hidayah / Ahsan-ul-Hidayah",
+                  "file_path": "/books/year-3/semester-5/fiqh/al-hidayah-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y3-s5-hadith-mishkat",
+              "order": 30,
+              "subject": "Hadith",
+              "subject_slug": "hadith",
+              "title": "Mishkat al-Masabih (paired with Mirat-ul-Manajih)",
+              "arabic_title": "مشکوٰۃ المصابیح مع مرآۃ المناجیح",
+              "author": "Imam Khatib at-Tabrizi / Mufti Ahmad Yar Khan Naeemi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Mawquf Alayh (Aalmia 1)",
+              "focus": "Comprehensive Hadith compilation with authoritative Sunni Hanafi Urdu commentary",
+              "recommended_sources": [
+                "dawateislami",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-5/hadith/mishkat-al-masabih-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Mirat-ul-Manajih (Mufti Ahmad Yar Khan Naeemi)",
+                  "file_path": "/books/year-3/semester-5/hadith/mirat-ul-manajih-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y3-s5-aqeedah-nasafiyyah",
+              "order": 31,
+              "subject": "Aqeedah & Kalam",
+              "subject_slug": "aqeedah",
+              "title": "Sharh al-Aqa'id an-Nasafiyyah & Al-Mu'tamad al-Mustanad",
+              "arabic_title": "شرح العقائد النسفیہ و المعتمد المستند",
+              "author": "Allama Sa'duddin al-Taftazani / Imam Ahmad Raza Khan",
+              "role": "core_matn",
+              "darul_uloom_stage": "Mawquf Alayh (Aalmia 1)",
+              "focus": "Advanced Maturidi theology and Barelvi doctrinal framework",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-5/aqeedah/sharh-al-aqaid-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil Sharh al-Aqa'id & Al-Mu'tamad al-Mustanad",
+                  "file_path": "/books/year-3/semester-5/aqeedah/sharh-al-aqaid-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y3-s5-balaghah-mukhtasar",
+              "order": 32,
+              "subject": "Balaghah",
+              "subject_slug": "balaghah",
+              "title": "Mukhtasar al-Ma'ani (Selected Chapters)",
+              "arabic_title": "مختصر المعانی",
+              "author": "Allama Sa'duddin al-Taftazani",
+              "role": "core_matn",
+              "darul_uloom_stage": "Sadisa (Aliya 2)",
+              "focus": "Classical rhetoric essential for understanding Quranic inimitability (i'jaz)",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-5/balaghah/mukhtasar-al-maani-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil-ul-Ma'ani",
+                  "file_path": "/books/year-3/semester-5/balaghah/mukhtasar-al-maani-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            }
+          ]
+        },
+        {
+          "semester": 6,
+          "slug": "semester-6",
+          "title": "Semester 6 (Months 31-36: Condensed Dawrah-e-Hadith & Applied Fiqh)",
+          "books": [
+            {
+              "id": "y3-s6-hadith-bukhari-muslim",
+              "order": 33,
+              "subject": "Hadith",
+              "subject_slug": "hadith",
+              "title": "Sahih al-Bukhari & Sahih Muslim (Key Books)",
+              "arabic_title": "صحیح البخاری و صحیح مسلم (منتخب کتب)",
+              "author": "Imam al-Bukhari & Imam Muslim",
+              "role": "core_matn",
+              "darul_uloom_stage": "Dawrah-e-Hadith (Condensed)",
+              "focus": "Core canonical Hadith collections (Wahy, Iman, Ilm, Taharah, Salah, Buyu', Tawhid)",
+              "recommended_sources": [
+                "kanz-ul-madaris",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-6/hadith/sahih-bukhari-muslim-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Nuzhat-ul-Qari (Mufti Sharif-ul-Haq Amjadi) & Sharh Sahih Muslim (Allama Ghulam Rasool Saeedi)",
+                  "file_path": "/books/year-3/semester-6/hadith/nuzhat-ul-qari-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y3-s6-hadith-sunan-tahawi",
+              "order": 34,
+              "subject": "Hadith",
+              "subject_slug": "hadith",
+              "title": "Jami' at-Tirmidhi, Sunan Abi Dawud & Sharh Ma'ani al-Athar (Selected)",
+              "arabic_title": "جامع الترمذی، سنن ابی داؤد و شرح معانی الآثار",
+              "author": "Imam at-Tirmidhi / Imam Abu Dawud / Imam at-Tahawi",
+              "role": "core_matn",
+              "darul_uloom_stage": "Dawrah-e-Hadith (Condensed)",
+              "focus": "Comparative juristic opinions of the Sahabah and direct Hadith proofs for Hanafi Fiqh",
+              "recommended_sources": [
+                "tanzeem-ul-madaris",
+                "darsenizamipdf"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-6/hadith/sunan-tahawi-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Tashil-ut-Tirmidhi & Urdu Sharh Ma'ani al-Athar",
+                  "file_path": "/books/year-3/semester-6/hadith/sunan-tahawi-sharh.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            },
+            {
+              "id": "y3-s6-fiqh-rasm-mufti-fatawa",
+              "order": 35,
+              "subject": "Applied Fiqh & Ifta",
+              "subject_slug": "applied-fiqh",
+              "title": "Sharh Uqud Rasm al-Mufti & Fatawa Razawiyyah (Selected Treatises)",
+              "arabic_title": "شرح عقود رسم المفتی و فتاویٰ رضویہ (منتخب رسائل)",
+              "author": "Imam Ibn Abidin ash-Shami / Imam Ahmad Raza Khan",
+              "role": "sharh_companion",
+              "darul_uloom_stage": "Applied Ifta / Post-Alim",
+              "focus": "Hierarchy of Hanafi legal texts, weighing relied-upon rulings, and Barelvi legal research",
+              "recommended_sources": [
+                "dawateislami",
+                "tanzeem-ul-madaris"
+              ],
+              "resources": {
+                "arabic_matn_pdf": {
+                  "available": false,
+                  "file_path": "/books/year-3/semester-6/applied-fiqh/sharh-uqud-rasm-al-mufti-matn.pdf",
+                  "external_url": "",
+                  "language": "ar",
+                  "pages": null
+                },
+                "urdu_sharh_pdf": {
+                  "available": false,
+                  "sharh_title": "Urdu Sharh Rasm al-Mufti & Fatawa Razawiyyah Selections",
+                  "file_path": "/books/year-3/semester-6/applied-fiqh/fatawa-razawiyyah-selections.pdf",
+                  "external_url": "",
+                  "pages": null
+                },
+                "lectures": [],
+                "past_papers_pdf": ""
+              },
+              "progress": {
+                "status": "not_started",
+                "percent_complete": 0,
+                "current_page": 0,
+                "completed_lessons": 0,
+                "last_studied_at": null,
+                "notes": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
