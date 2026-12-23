@@ -177,6 +177,18 @@ export interface YearStats extends CompletionStats {
   semesters: SemesterStats[];
 }
 
+/** Per-year statistics plus the tool/core (fann/maqsad) study ratio. */
+export interface YearSummaryItem extends YearStats {
+  studyRatio: StudyRatio;
+}
+
+/** Live dashboard summary: overall, per-year and per-semester statistics. */
+export interface CurriculumSummary {
+  overall: CompletionStats;
+  byYear: YearSummaryItem[];
+  bySemester: SemesterStats[];
+}
+
 /** Lean, serializable book projection for the search modal (client side). */
 export interface SearchBookItem {
   id: string;

@@ -16,6 +16,7 @@ import type {
   CurriculumBook,
   CurriculumData,
   CurriculumSemester,
+  CurriculumSummary,
   CurriculumYear,
   FlattenedBook,
   NavSemesterItem,
@@ -25,6 +26,7 @@ import type {
   SearchBookItem,
   SemesterStats,
   YearStats,
+  YearSummaryItem,
 } from "../types/curriculum";
 
 /** Human labels for each `ProgressStatus`. */
@@ -314,6 +316,58 @@ export function computeYearStats(data: CurriculumData): YearStats[] {
 /** Weighted completion statistics across the whole curriculum. */
 export function computeOverallStats(data: CurriculumData): CompletionStats {
   return computeStats(flattenBooks(data));
+}
+
+/**
+ * Materializes live study-progress overrides over the flattened syllabus so
+ * statistics reflect what the student actually recorded (localStorage /
+ * GitHub `study-data`), not just the bundled defaults.
+ */
+function materializeProgress(
+  books: readonly FlattenedBook[],
+  progressByBook: Readonly<Record<string, BookProgress>>
+): FlattenedBook[] {
+  return books.map((book) => {
+    const override = progressByBook[book.id];
+    return override ? { ...book, progress: override } : book;
+  });
+}
+
+/**
+ * Full dashboard summary with live progress overrides applied: overall,
+ * per-year (including each year's fann/maqsad study ratio) and per-semester
+ * weighted completion statistics.
+ */
+export function computeCurriculumSummary(
+  data: CurriculumData,
+  progressByBook: Readonly<Record<string, BookProgress>> = {}
+): CurriculumSummary {
+  const books = materializeProgress(flattenBooks(data), progressByBook);
+  const bySemester: SemesterStats[] = [];
+
+  const byYear: YearSummaryItem[] = data.years.map((year) => {
+    const yearBooks = books.filter((book) => book.year === year.year);
+    const semesters = year.semesters.map((semester) => ({
+      year: year.year,
+      semester: semester.semester,
+      slug: semester.slug,
+      title: semester.title,
+      ...computeStats(yearBooks.filter((book) => book.semester === semester.semester)),
+    }));
+    bySemester.push(...semesters);
+
+    return {
+      year: year.year,
+      slug: year.slug,
+      title: year.title,
+      equivalentStage: year.equivalent_stage,
+      studyRatio: year.study_ratio,
+      semesters,
+      ...computeStats(yearBooks),
+    };
+  });
+
+  return { overall: computeStats(books), byYear, bySemester };
 }
 
 /** Lean projection of every book for the global search modal. */

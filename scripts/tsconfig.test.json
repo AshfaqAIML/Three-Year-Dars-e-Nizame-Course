@@ -7,6 +7,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "strict": true,
+    "resolveJsonModule": true,
     "outDir": "../.test-build",
     "rootDir": "..",
     "baseUrl": "..",
@@ -16,5 +17,13 @@
     "declaration": false,
     "sourceMap": false
   },
-  "include": ["../lib/github.ts", "../store/useStudyStore.ts", "../types/curriculum.ts"]
+  "include": [
+    "../lib/github.ts",
+    "../lib/github-merge-client.ts",
+    "../lib/curriculum.ts",
+    "../lib/sources.ts",
+    "../lib/utils.ts",
+    "../store/useStudyStore.ts",
+    "../types/curriculum.ts"
+  ]
 }

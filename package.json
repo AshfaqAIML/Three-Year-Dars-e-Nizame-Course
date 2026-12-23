@@ -15,7 +15,10 @@
     "test:prompt2": "node scripts/test_prompt2_auth_r2.cjs",
     "test:prompt2:smoke": "node scripts/smoke_test_prompt2.mjs",
     "test:prompt3": "node scripts/test_prompt3_github.cjs",
-    "test:prompt3:smoke": "node scripts/smoke_test_prompt3.mjs"
+    "test:prompt3:smoke": "node scripts/smoke_test_prompt3.mjs",
+    "test:prompt4": "node scripts/test_prompt4_dashboard.cjs",
+    "test:prompt4:smoke": "node scripts/smoke_test_prompt4.mjs",
+    "test:prompt4:browser": "bash scripts/browser_check_prompt4.sh"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.750.0",
