@@ -14,6 +14,9 @@ next-env.d.ts
 *.pem
 *.tsbuildinfo
 
+# test build output (scripts/test_prompt2_auth_r2.cjs)
+/.test-build/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
