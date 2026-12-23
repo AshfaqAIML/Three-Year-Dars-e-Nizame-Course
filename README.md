@@ -129,17 +129,25 @@ Three deliberate architectural decisions:
 │   └── api/
 │       ├── admin/login/route.ts    # GET session status · POST password login
 │       ├── admin/logout/route.ts   # POST session clear
+│       ├── curriculum/route.ts     # GET live syllabus from GitHub + progress
+│       ├── curriculum/book/route.ts    # PATCH book resource edits → commit to main
+│       ├── progress/route.ts       # GET / PATCH study progress on study-data
 │       ├── storage/presign/route.ts    # POST presigned R2 upload URL (admin)
 │       └── storage/delete/route.ts     # DELETE R2 object (admin)
-├── components/layout/              # AppShell, TopBar, Sidebar, Ctrl+K SearchModal
+├── components/
+│   ├── layout/                     # AppShell, TopBar, Sidebar, Ctrl+K SearchModal
+│   └── ui/SyncStatusBadge.tsx      # live sync indicator (Synced/Saving…/Local Only/Sync Error)
 ├── data/dars_e_nizami_curriculum.json   # canonical 35-book syllabus (the "database")
 ├── docs/                           # setup guides + per-prompt verification reports
 ├── lib/
 │   ├── curriculum.ts               # load, flatten, lookup, weighted completion stats
 │   ├── auth.ts                     # HMAC-SHA256 admin sessions (server-only)
-│   └── r2.ts                       # R2 client, deterministic keys, presigned PUT (server-only)
-├── scripts/                        # unit + runtime smoke test runners
-├── store/useUiStore.ts             # theme, sidebar, search state (client)
+│   ├── r2.ts                       # R2 client, deterministic keys, presigned PUT (server-only)
+│   └── github.ts                   # GitHub REST engine: UTF-8 base64, SHA conflicts (server-only)
+├── scripts/                        # unit + runtime + real-repo test runners
+├── store/
+│   ├── useUiStore.ts               # theme, sidebar, search state (client)
+│   └── useStudyStore.ts            # progress + debounced GitHub sync (client)
 ├── types/curriculum.ts             # strict schema + derived projections
 └── tailwind.config.ts              # design tokens wired to CSS variables
 ```
@@ -167,7 +175,9 @@ The app degrades gracefully: with no environment variables, the dashboard serves
 | `npm run build` / `npm run start` | Production build / serve |
 | `npm run lint` / `npm run typecheck` | ESLint · strict `tsc --noEmit` |
 | `npm run test:prompt2` | Unit tests for `lib/auth.ts` + `lib/r2.ts` (25 checks) |
+| `npm run test:prompt3` | Unit tests for `lib/github.ts` + `useStudyStore` (33 checks) |
 | `node scripts/smoke_test_prompt2.mjs` | Runtime smoke tests for the Prompt 2 APIs (19 checks) |
+| `node scripts/smoke_test_prompt3.mjs` | Runtime smoke tests for the Prompt 3 APIs (15 + 14 checks) |
 
 ## Environment variables
 
@@ -196,9 +206,9 @@ Full annotated reference: [`.env.example`](.env.example). R2 setup walkthrough: 
 | `/api/admin/logout` | POST | session | Clear session cookie |
 | `/api/storage/presign` | POST | admin | 10-minute presigned R2 `PUT` URL + deterministic object key |
 | `/api/storage/delete` | DELETE | admin | Remove a replaced PDF from R2 (path-validated) |
-| `/api/curriculum` | GET | — | Live curriculum from GitHub + merged progress, local fallback *(Prompt 3)* |
-| `/api/curriculum/book` | PATCH | admin | Commit book resource edits to `main` *(Prompt 3)* |
-| `/api/progress` | GET / PATCH | PATCH: admin | Read / merge-sync `data/progress.json` on `study-data` *(Prompt 3)* |
+| `/api/curriculum` | GET | — | Live curriculum from GitHub + merged progress, local fallback |
+| `/api/curriculum/book` | PATCH | admin | Commit book resource edits to `main` (single or batch) |
+| `/api/progress` | GET / PATCH | PATCH: admin | Read / merge-sync `data/progress.json` on `study-data` |
 | `/api/health` | GET | — (extended: admin) | Probe with configuration booleans *(Prompt 7)* |
 
 All routes are `runtime = "nodejs"`, `dynamic = "force-dynamic"`, `Cache-Control: no-store`, and reject cross-origin mutations.
@@ -234,7 +244,7 @@ Every prompt ships with runnable verification, and the per-prompt reports are co
 - **Unit tests** — server libraries compiled standalone and asserted (session sign/verify round-trips, tamper rejection, R2 key determinism, path-traversal rejection, presign URL shape, config error paths).
 - **Runtime smoke tests** — a real `next start` server exercised end-to-end: login → signed cookie → guarded routes → validation failures → graceful `503`/`5xx` JSON paths with no internal leakage.
 
-Current status: 25/25 unit checks and 19/19 runtime checks green. Reports: [`docs/PROMPT_1_VERIFICATION.md`](docs/PROMPT_1_VERIFICATION.md), [`docs/PROMPT_2_VERIFICATION.md`](docs/PROMPT_2_VERIFICATION.md).
+Current status: 25 + 33 unit checks and 19 + 15 + 14 runtime checks green, plus a real-repository engine verification (live syllabus read, branch auto-creation, progress commit and read-back). Reports: [`docs/PROMPT_1_VERIFICATION.md`](docs/PROMPT_1_VERIFICATION.md) · [`docs/PROMPT_2_VERIFICATION.md`](docs/PROMPT_2_VERIFICATION.md) · [`docs/PROMPT_3_VERIFICATION.md`](docs/PROMPT_3_VERIFICATION.md).
 
 ## Deployment
 
@@ -254,8 +264,8 @@ This repository is being built prompt-by-prompt against a seven-part master spec
 | --- | --- | --- | --- |
 | 1 | Scaffold, schema & design system | Next.js 14 scaffold, strict curriculum schema, scholarly RTL-ready design system, app shell | ✅ Complete |
 | 2 | Cloudflare R2 & presigned uploads | HMAC-SHA256 admin auth, R2 client, presigned PUT/DELETE APIs, R2 setup guide | ✅ Complete |
-| 3 | GitHub-as-Backend engine | Curriculum CMS + progress sync over the GitHub REST API, branch auto-creation, conflict-safe merges | 🔨 Next |
-| 4 | Dashboard, explorer & library | KPI strip, year/semester filters, book cards, `/library` sources + backup export | ⏳ Planned |
+| 3 | GitHub-as-Backend engine | Curriculum CMS + progress sync over the GitHub REST API, branch auto-creation, conflict-safe merges | ✅ Complete |
+| 4 | Dashboard, explorer & library | KPI strip, year/semester filters, book cards, `/library` sources + backup export | 🔨 Next |
 | 5 | Dual PDF reader & lecture studio | `/study/[bookId]` split-pane reader (byte-range streaming), Dars player, Takrar notes | ⏳ Planned |
 | 6 | Admin book manager & uploader | `/admin` portal, direct-to-R2 dropzones with progress, bulk commit mode | ⏳ Planned |
 | 7 | Production deployment & QA | Security headers, health probe, `vercel.json`, end-to-end QA checklist | ⏳ Planned |
@@ -266,7 +276,9 @@ This repository is being built prompt-by-prompt against a seven-part master spec
 | --- | --- |
 | [`docs/PROMPT_1_VERIFICATION.md`](docs/PROMPT_1_VERIFICATION.md) | Prompt 1 implementation map + verification results |
 | [`docs/PROMPT_2_VERIFICATION.md`](docs/PROMPT_2_VERIFICATION.md) | Prompt 2 implementation map + verification results |
+| [`docs/PROMPT_3_VERIFICATION.md`](docs/PROMPT_3_VERIFICATION.md) | Prompt 3 implementation map + verification results |
 | [`docs/cloudflare-r2-setup.md`](docs/cloudflare-r2-setup.md) | R2 bucket, custom domain, CORS JSON, scoped keys, streaming checks |
+| [`docs/github-backend-setup.md`](docs/github-backend-setup.md) | Fine-grained PAT scoping, `study-data` branch contract, sync verification |
 | [`.env.example`](.env.example) | Annotated environment variable reference |
 
 ## Data provenance

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { BookOpen, Menu, Moon, Search, Sun, Sunset } from "lucide-react";
 import { useUiStore } from "@/store/useUiStore";
+import { SyncStatusBadge } from "@/components/ui/SyncStatusBadge";
 import type { CompletionStats, ReadingTheme } from "@/types/curriculum";
 
 interface TopBarProps {
@@ -76,6 +77,9 @@ export function TopBar({ programTitle, programTradition, overall }: TopBarProps)
             {overall.completed}/{overall.totalBooks} books
           </span>
         </div>
+
+        {/* Live study-progress sync state (localStorage-first, GitHub when admin) */}
+        <SyncStatusBadge autoInit className="hidden md:inline-flex" />
 
         {/* Search trigger */}
         <button

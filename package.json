@@ -13,7 +13,9 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test:prompt2": "node scripts/test_prompt2_auth_r2.cjs",
-    "test:prompt2:smoke": "node scripts/smoke_test_prompt2.mjs"
+    "test:prompt2:smoke": "node scripts/smoke_test_prompt2.mjs",
+    "test:prompt3": "node scripts/test_prompt3_github.cjs",
+    "test:prompt3:smoke": "node scripts/smoke_test_prompt3.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.750.0",
