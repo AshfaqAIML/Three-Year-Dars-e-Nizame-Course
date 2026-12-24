@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T05:55:46.195Z",
+  "updated_at": "2026-12-24T05:56:01.929Z",
   "books": {
     "y1-s1-sarf-nisab": {
-      "status": "in_progress",
-      "percent_complete": 10,
-      "current_page": 3,
+      "status": "not_started",
+      "percent_complete": 0,
+      "current_page": 0,
       "completed_lessons": 0,
-      "last_studied_at": "2026-12-24T05:55:46.195Z",
+      "last_studied_at": "2026-12-24T05:56:01.929Z",
       "notes": ""
     }
   }
