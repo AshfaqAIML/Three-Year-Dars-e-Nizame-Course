@@ -1,5 +1,15 @@
 # Cloudflare R2 Setup & Streaming Guide (Vercel + Next.js)
 
+> **✅ CONFIGURED & VERIFIED IN PRODUCTION — 2026-12-24.** Bucket
+> `dars-e-nizami-books`, public access enabled via the bucket's r2.dev URL
+> (`NEXT_PUBLIC_R2_PUBLIC_URL=https://pub-986a4efaa5c74ba1848313258c662ec1.r2.dev`),
+> and the scoped access key pair set on Vercel Production. A live end-to-end
+> check (`scripts/e2e_r2_live_test.mjs`, 11/11) confirmed the complete loop:
+> presigned `PUT` of a real PDF from the browser flow → the public r2.dev URL
+> serving the exact bytes with `application/pdf` → admin delete → `404`.
+> The steps below remain the reference for recreating or re-scoping the
+> setup (e.g. moving from the r2.dev URL to a custom domain).
+
 This guide configures **Cloudflare R2** for zero-egress storage of heavy Dars-e-Nizami PDFs (classical Arabic *Matn*, multi-volume Urdu *Shuruhat*, and past papers) while hosting the Next.js application on **Vercel**:
 
 - **Direct browser `PUT` uploads** via 10-minute presigned URLs (bypasses Vercel's 4.5 MB serverless request body limit so PDFs up to 250 MB upload directly to R2).
@@ -21,7 +31,11 @@ This guide configures **Cloudflare R2** for zero-egress storage of heavy Dars-e-
 1. Inside the bucket, open **Settings** → **Public access** → **Custom Domains**.
 2. Click **Connect Domain** and bind a subdomain such as `books.yourdomain.com`.
 3. Once status is **Active**, set `NEXT_PUBLIC_R2_PUBLIC_URL=https://books.yourdomain.com` in `.env.local` and Vercel Environment Variables.
-   *(For quick initial testing without a custom domain, enable the temporary `r2.dev` **Public Development URL** instead.)*
+   *(Current production state: the temporary r2.dev **Public Development URL**
+   `https://pub-986a4efaa5c74ba1848313258c662ec1.r2.dev` is active and
+   verified. Switching to a custom domain later only requires updating the
+   `NEXT_PUBLIC_R2_PUBLIC_URL` variable in Vercel and redeploying, plus the
+   cache rule in §5 if you want edge caching.)*
 
 ---
 

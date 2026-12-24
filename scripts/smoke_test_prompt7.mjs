@@ -5,6 +5,7 @@
  * CSP origin coverage, and static-asset caching.
  *
  * Usage: BASE_URL=http://localhost:3000 node scripts/smoke_test_prompt7.mjs
+ * For a fully-configured production build add: EXPECT_GITHUB=1 EXPECT_R2=1
  */
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "test-admin-password-2026";
@@ -61,13 +62,21 @@ async function main() {
     authedJson.auth === true,
     "health with admin session reports auth: true"
   );
+  // When smoke-testing a fully-configured production deployment, run with
+  // EXPECT_GITHUB=1 EXPECT_R2=1 so these booleans are asserted as true.
+  const expectGithub = process.env.EXPECT_GITHUB === "1";
+  const expectR2 = process.env.EXPECT_R2 === "1";
   report(
-    authedJson.github === false,
-    "health reports github: false when GITHUB_TOKEN is unconfigured"
+    authedJson.github === expectGithub,
+    expectGithub
+      ? "health reports github: true when GITHUB_TOKEN is configured"
+      : "health reports github: false when GITHUB_TOKEN is unconfigured"
   );
   report(
-    authedJson.r2 === false,
-    "health reports r2: false when R2 credentials are unconfigured"
+    authedJson.r2 === expectR2,
+    expectR2
+      ? "health reports r2: true when R2 credentials are configured"
+      : "health reports r2: false when R2 credentials are unconfigured"
   );
   report(
     authedJson.dataBranch === "study-data",

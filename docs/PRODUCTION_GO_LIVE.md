@@ -1,24 +1,34 @@
 # Production Go-Live Runbook — Updating the Live Vercel Deployment
 
-> **✅ DEPLOYED — 2026-12-24.** The complete Prompt 1–7 build is now **live** at
-> https://three-year-dars-e-nizame-course.vercel.app/ — deployed directly via
-> the Vercel CLI with the production environment variables set first. Live QA
-> against the production URL: smoke suites **47/47 (p7) + 15/15 (p3) + 20/20
-> (p4) + 22/22 (p6)** and browser admin flow **22/22** all green;
-> `/api/health` reports `auth: true, github: false, r2: false, dataBranch:
-> "study-data"`. Still remaining for full functionality: `R2_ACCOUNT_ID` +
-> `NEXT_PUBLIC_R2_PUBLIC_URL` (PDF uploads/streaming) and the optional
-> `GITHUB_TOKEN` PAT (cross-device progress sync). **Caution:** GitHub `main`
-> still holds the Prompt 1–4 snapshot — push the publish bundle (Path A below)
-> before any further git activity, or the next git-triggered build would
-> redeploy the old code over this deployment.
+> **✅ FULLY LIVE & CONFIGURED — 2026-12-24.** The complete Prompt 1–7 build is
+> running at https://three-year-dars-e-nizame-course.vercel.app/ with **all 12
+> environment variables set** on Vercel Production (admin/session secrets, the
+> full Cloudflare R2 set including `R2_ACCOUNT_ID` +
+> `NEXT_PUBLIC_R2_PUBLIC_URL=https://pub-986a4efaa5c74ba1848313258c662ec1.r2.dev`,
+> and the five `GITHUB_*` variables powering the backend engine). `/api/health`
+> after sign-in now reports `auth: true, github: true, r2: true, dataBranch:
+> "study-data"`. Verified against production the same day:
+>
+> - **R2 end-to-end (11/11)** — admin login → presign → browser-style `PUT` of
+>   a real PDF → public `r2.dev` URL serves the exact bytes (`200`,
+>   `application/pdf`) → admin delete → public URL `404`. Script:
+>   `scripts/e2e_r2_live_test.mjs`.
+> - **GitHub backend live** — a progress write created the `study-data` branch
+>   (commits `7338e70b`, `3d9b4018`) and the public `GET /api/progress` reads
+>   the state back from GitHub; the test entry was reset to clean state.
+> - **Prompt 7 smoke suite 47/47** against production (run with
+>   `EXPECT_GITHUB=1 EXPECT_R2=1` for the configured environment).
+>
+> This document is now the historical runbook plus the reference for future
+> re-deploys.
 
 **Live URL:** https://three-year-dars-e-nizame-course.vercel.app/
-**State (before the 2026-12-24 deploy):** the site was running **Prompts 1–4 only** (dashboard, explorer,
-`/library`, curriculum/progress APIs). Prompts 5–7 — the `/study` PDF reader,
-Dars lecture studio, `/admin` book manager & R2 uploader, and the security
-hardening — are **not deployed yet**. This guide puts the complete, verified
-Prompt 1–7 build live in a few minutes.
+**Background:** the first 2026-12-24 Vercel deploy had shipped only a partial
+configuration (no `R2_ACCOUNT_ID`, `NEXT_PUBLIC_R2_PUBLIC_URL` or `GITHUB_*`
+variables), leaving PDF uploads and cross-device progress in degraded mode by
+design. The remaining credentials were supplied and the configuration completed
+the same day — followed by a production redeploy and the live verifications
+listed above.
 
 ## Why the gap exists
 
@@ -49,24 +59,25 @@ for **Production** (and Preview if you want admin tools on previews):
 
 | Variable | Status / what to enter |
 | --- | --- |
-| `ADMIN_PASSWORD` | ✅ set on Vercel (2026-12-24) |
-| `SESSION_SECRET` | ✅ set on Vercel (2026-12-24) |
-| `R2_ACCOUNT_ID` | **Missing** — Cloudflare dashboard → R2 → the account ID on the right sidebar |
+| `ADMIN_PASSWORD` | ✅ set on Vercel (rotated 2026-12-24 to a fresh random value) |
+| `SESSION_SECRET` | ✅ set on Vercel (rotated 2026-12-24 to a fresh 64-hex value) |
+| `R2_ACCOUNT_ID` | ✅ set on Vercel (2026-12-24, from the Cloudflare dashboard) |
 | `R2_ACCESS_KEY_ID` | ✅ set on Vercel (2026-12-24) |
 | `R2_SECRET_ACCESS_KEY` | ✅ set on Vercel (2026-12-24) |
-| `R2_BUCKET_NAME` | ✅ set to `dars-e-nizami-books` (adjust if your bucket is named differently) |
-| `NEXT_PUBLIC_R2_PUBLIC_URL` | Your R2 public domain (or temporary `https://pub-….r2.dev` URL) — **build-time inlined, must exist before the deploy that needs it** |
-| `R2_MAX_UPLOAD_MB` | optional, defaults to `250` |
-| `GITHUB_OWNER` | `AshfaqAIML` |
-| `GITHUB_REPO` | `Three-Year-Dars-e-Nizame-Course` |
-| `GITHUB_BRANCH` | `main` |
-| `GITHUB_DATA_BRANCH` | `study-data` |
-| `GITHUB_TOKEN` | **Missing** — a Fine-Grained PAT, *Contents: Read and write*, scoped to only this repo (see §8 of the R2 guide). Enables curriculum commits + cross-device progress sync |
+| `R2_BUCKET_NAME` | ✅ set to `dars-e-nizami-books` |
+| `NEXT_PUBLIC_R2_PUBLIC_URL` | ✅ set to `https://pub-986a4efaa5c74ba1848313258c662ec1.r2.dev` (the bucket's r2.dev public URL; swap for a custom domain later if desired — then redeploy, since it is build-time inlined) |
+| `R2_MAX_UPLOAD_MB` | optional, defaults to `250` (unset — default in effect) |
+| `GITHUB_OWNER` | ✅ set to `AshfaqAIML` |
+| `GITHUB_REPO` | ✅ set to `Three-Year-Dars-e-Nizame-Course` |
+| `GITHUB_BRANCH` | ✅ set to `main` |
+| `GITHUB_DATA_BRANCH` | ✅ set to `study-data` (auto-created on first progress save — verified live 2026-12-24) |
+| `GITHUB_TOKEN` | ✅ set on Vercel (2026-12-24) — Fine-Grained PAT, *Contents: Read and write*, scoped to only this repo (see §8 of the R2 guide). Powers curriculum commits + cross-device progress sync |
 
-> The two "missing" items are the reason the live site currently runs in
-> degraded mode. Until they are set, the app still works fully in
-> local-only mode (progress stored in the browser) and `/admin` presign
-> returns a descriptive 503 — by design, nothing crashes.
+> All 12 variables above are set as of 2026-12-24. When any of them are
+> absent, the app degrades gracefully instead of crashing: progress stays in
+> the browser (local-only mode), the curriculum falls back to the bundled
+> `data/dars_e_nizami_curriculum.json`, and `/admin` presign calls return a
+> descriptive 503.
 
 Note: `NEXT_PUBLIC_*` variables are inlined at **build time**, so set env
 vars *before* triggering the deployment below. (The 2026-12-24 deploy was
@@ -76,56 +87,51 @@ Deployments → ⋯ → Redeploy, or `vercel redeploy` — for them to take effe
 
 ## Step 2 — Deploy the full build
 
-### Path A (recommended): publish to GitHub — Vercel auto-deploys
+> **Executed 2026-12-24 (both paths).** The production deployment was pushed
+> with the Vercel CLI (Path B) using a fresh `--token`, first with the
+> partial env set and then again after all 12 variables were configured
+> (deployment `30rqj5xqh`). Afterwards the complete source was published to
+> GitHub `main` — the local Prompt-5–7 history was joined onto the existing
+> Prompt-1–4 history with a non-destructive merge, so `main` and the live
+> deployment now contain the identical, fully verified build. From here on,
+> any normal `git push` (Path A) auto-deploys through Vercel.
 
-The easiest route is the **publish bundle** (`dars-e-nizami-lms-publish.zip`),
-which contains the complete project **including its git history and the
-configured remote**:
+### Path A (going forward): publish to GitHub — Vercel auto-deploys
+
+```bash
+git push origin main        # Vercel builds and promotes to production
+```
+
+Vercel detects the push, builds (`next build`, 42 routes), and promotes it to
+production automatically — and thanks to the bundled `vercel.json`, later
+`study-data` progress commits will **not** trigger rebuilds. The publish
+bundle (`dars-e-nizami-lms-publish.zip`) next to this project contains the
+complete repository (including history and the configured remote) if you ever
+need to restore a local clone:
 
 ```bash
 unzip dars-e-nizami-lms-publish.zip
 cd dars-e-nizami-lms
-npm install                # optional, only if you want to run it locally
-git push -u origin main --force   # your GitHub login applies here
+npm install
+git push -u origin main
 ```
 
-The `--force` is needed once because the sandbox restore consolidated the
-commit history into a single verified snapshot (`2a51df8` → prompt-7 commit
-`002888e`); it replaces the old Prompt-1–4 history. Vercel detects the push,
-builds (`next build`, 42 routes), and promotes it to production automatically
-— and thanks to the bundled `vercel.json`, later `study-data` progress commits
-will **not** trigger rebuilds.
-
-If you prefer an existing local clone instead of the bundle: replace its
-contents with the zip's files, commit, and push normally.
-
-### Path B: deploy directly with the Vercel CLI (no GitHub involved)
+### Path B: deploy directly with the Vercel CLI
 
 ```bash
 cd dars-e-nizami-lms
 npx vercel login            # or: create a token at vercel.com → Settings → Tokens
 npx vercel link             # choose the three-year-dars-e-nizame-course project
-npx vercel deploy --prod
+npx vercel deploy --prod --token=<TOKEN>
 ```
-
-> The `vcp_…` token shared earlier was **rejected by the Vercel API**
-> (`403 invalidToken` on every endpoint), so it could not be used to deploy or
-> to set environment variables programmatically. Create a fresh token at
-> **Vercel → Settings → Tokens** (Full Account scope) if you want to use
-> `--token=<TOKEN>` in CI style, or paste it to the assistant to have the
-> deployment done for you.
-
-**Important for Path B:** the GitHub repo's `main` still holds Prompt-1–4
-code, and any future push to `main` would redeploy the old snapshot over the
-CLI deployment. Update `main` as in Path A before pushing anything else.
 
 ## Step 3 — Post-deploy QA
 
 1. `GET https://three-year-dars-e-nizame-course.vercel.app/api/health` →
    `{"status":"ok","runtime":"nodejs","timestamp":"…"}`.
 2. After signing in at `/admin/login`, the same endpoint additionally reports
-   `auth: true`, `github: true` (once the PAT is set), `r2: true` (once the R2
-   set is complete), `dataBranch: "study-data"`.
+   `auth: true`, `github: true`, `r2: true`, `dataBranch: "study-data"` —
+   all verified live 2026-12-24.
 3. `curl -sI https://…/` shows `Content-Security-Policy`, `X-Frame-Options:
    DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`,
    `Permissions-Policy`, `Strict-Transport-Security`.
@@ -135,7 +141,9 @@ CLI deployment. Update `main` as in Path A before pushing anything else.
    ```bash
    BASE_URL=https://three-year-dars-e-nizame-course.vercel.app \
      ADMIN_PASSWORD="<your admin password>" \
-     node scripts/smoke_test_prompt7.mjs
+     EXPECT_GITHUB=1 EXPECT_R2=1 \
+     node scripts/smoke_test_prompt7.mjs        # 47/47
+   node scripts/e2e_r2_live_test.mjs           # full R2 upload→stream→delete loop
    ```
    (Prompt 5 reader checks additionally need real PDFs in R2.)
 

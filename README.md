@@ -275,6 +275,15 @@ Current status: 25 + 33 + 15 + 13 + 15 + 9 unit checks, 19 + 15 + 14 + 20 + 32 +
 
 ## Deployment
 
+> **🟢 LIVE & FULLY CONFIGURED — https://three-year-dars-e-nizame-course.vercel.app/**
+> Deployed 2026-12-24 (Vercel CLI, production). All 12 environment variables
+> are set on Vercel Production; `/api/health` (signed in) reports
+> `auth: true, github: true, r2: true, dataBranch: "study-data"`. Verified
+> live the same day: admin login/session, R2 presign → browser `PUT` →
+> public `r2.dev` streaming → delete (end-to-end, 11/11), GitHub progress
+> read/write against the `study-data` branch, security headers/CSP and the
+> 47-check Prompt 7 production smoke suite — all green.
+
 Target platform is **Vercel** (import the GitHub repository; every push to `main` deploys). The pieces that need external setup:
 
 1. **Cloudflare R2** — create the bucket, attach a public custom domain, paste the CORS policy JSON from [`docs/cloudflare-r2-setup.md`](docs/cloudflare-r2-setup.md), mint a scoped access key.
