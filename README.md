@@ -308,6 +308,7 @@ This repository is being built prompt-by-prompt against a seven-part master spec
 | [`docs/PROMPT_5_VERIFICATION.md`](docs/PROMPT_5_VERIFICATION.md) | Prompt 5 implementation map + verification results |
 | [`docs/PROMPT_6_VERIFICATION.md`](docs/PROMPT_6_VERIFICATION.md) | Prompt 6 implementation map + verification results |
 | [`docs/PROMPT_7_VERIFICATION.md`](docs/PROMPT_7_VERIFICATION.md) | Prompt 7 implementation map + verification results |
+| [`docs/PRODUCTION_GO_LIVE.md`](docs/PRODUCTION_GO_LIVE.md) | Runbook for updating the live Vercel deployment (env vars, publish, QA) |
 | [`docs/cloudflare-r2-setup.md`](docs/cloudflare-r2-setup.md) | R2 bucket, custom domain, CORS JSON, scoped keys, streaming checks |
 | [`docs/github-backend-setup.md`](docs/github-backend-setup.md) | Fine-grained PAT scoping, `study-data` branch contract, sync verification |
 | [`.env.example`](.env.example) | Annotated environment variable reference |
