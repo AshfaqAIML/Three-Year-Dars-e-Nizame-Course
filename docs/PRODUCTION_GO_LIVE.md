@@ -1,7 +1,20 @@
 # Production Go-Live Runbook — Updating the Live Vercel Deployment
 
+> **✅ DEPLOYED — 2026-12-24.** The complete Prompt 1–7 build is now **live** at
+> https://three-year-dars-e-nizame-course.vercel.app/ — deployed directly via
+> the Vercel CLI with the production environment variables set first. Live QA
+> against the production URL: smoke suites **47/47 (p7) + 15/15 (p3) + 20/20
+> (p4) + 22/22 (p6)** and browser admin flow **22/22** all green;
+> `/api/health` reports `auth: true, github: false, r2: false, dataBranch:
+> "study-data"`. Still remaining for full functionality: `R2_ACCOUNT_ID` +
+> `NEXT_PUBLIC_R2_PUBLIC_URL` (PDF uploads/streaming) and the optional
+> `GITHUB_TOKEN` PAT (cross-device progress sync). **Caution:** GitHub `main`
+> still holds the Prompt 1–4 snapshot — push the publish bundle (Path A below)
+> before any further git activity, or the next git-triggered build would
+> redeploy the old code over this deployment.
+
 **Live URL:** https://three-year-dars-e-nizame-course.vercel.app/
-**State:** the site is running **Prompts 1–4 only** (dashboard, explorer,
+**State (before the 2026-12-24 deploy):** the site was running **Prompts 1–4 only** (dashboard, explorer,
 `/library`, curriculum/progress APIs). Prompts 5–7 — the `/study` PDF reader,
 Dars lecture studio, `/admin` book manager & R2 uploader, and the security
 hardening — are **not deployed yet**. This guide puts the complete, verified
@@ -36,12 +49,12 @@ for **Production** (and Preview if you want admin tools on previews):
 
 | Variable | Status / what to enter |
 | --- | --- |
-| `ADMIN_PASSWORD` | **Required for /admin.** Choose a strong password (yours to pick) |
-| `SESSION_SECRET` | **Required for /admin.** Any random 64-char hex, e.g. `openssl rand -hex 32` |
+| `ADMIN_PASSWORD` | ✅ set on Vercel (2026-12-24) |
+| `SESSION_SECRET` | ✅ set on Vercel (2026-12-24) |
 | `R2_ACCOUNT_ID` | **Missing** — Cloudflare dashboard → R2 → the account ID on the right sidebar |
-| `R2_ACCESS_KEY_ID` | Provided (the 32-hex key you generated) — paste its value |
-| `R2_SECRET_ACCESS_KEY` | **Missing** — the *Secret Access Key* shown **once** next to the Access Key ID when the R2 API token was created. If lost: R2 → Manage API Tokens → regenerate (the pair is shown together) |
-| `R2_BUCKET_NAME` | `dars-e-nizami-books` (must match §1 of [cloudflare-r2-setup.md](cloudflare-r2-setup.md)) |
+| `R2_ACCESS_KEY_ID` | ✅ set on Vercel (2026-12-24) |
+| `R2_SECRET_ACCESS_KEY` | ✅ set on Vercel (2026-12-24) |
+| `R2_BUCKET_NAME` | ✅ set to `dars-e-nizami-books` (adjust if your bucket is named differently) |
 | `NEXT_PUBLIC_R2_PUBLIC_URL` | Your R2 public domain (or temporary `https://pub-….r2.dev` URL) — **build-time inlined, must exist before the deploy that needs it** |
 | `R2_MAX_UPLOAD_MB` | optional, defaults to `250` |
 | `GITHUB_OWNER` | `AshfaqAIML` |
@@ -56,7 +69,10 @@ for **Production** (and Preview if you want admin tools on previews):
 > returns a descriptive 503 — by design, nothing crashes.
 
 Note: `NEXT_PUBLIC_*` variables are inlined at **build time**, so set env
-vars *before* triggering the deployment below.
+vars *before* triggering the deployment below. (The 2026-12-24 deploy was
+performed with the variables above already in place; adding `R2_ACCOUNT_ID`
+or `NEXT_PUBLIC_R2_PUBLIC_URL` later requires a redeploy — Vercel →
+Deployments → ⋯ → Redeploy, or `vercel redeploy` — for them to take effect.)
 
 ## Step 2 — Deploy the full build
 
