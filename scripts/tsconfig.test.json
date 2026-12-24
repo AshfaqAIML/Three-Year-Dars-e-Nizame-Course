@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "resolveJsonModule": true,
+    "outDir": "../.test-build",
+    "rootDir": "..",
+    "baseUrl": "..",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    },
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": [
+    "../lib/github.ts",
+    "../lib/github-merge-client.ts",
+    "../lib/curriculum.ts",
+    "../lib/sources.ts",
+    "../lib/utils.ts",
+    "../lib/youtube.ts",
+    "../store/useStudyStore.ts",
+    "../types/curriculum.ts",
+    "../lib/pdf-client.ts"
+  ]
+}

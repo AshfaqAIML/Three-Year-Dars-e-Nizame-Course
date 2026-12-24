@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light — warm parchment academic theme */
+  :root,
+  [data-theme="light"] {
+    --color-bg: 250 248 243;            /* #FAF8F3 parchment */
+    --color-surface: 255 255 255;       /* #FFFFFF */
+    --color-surface-muted: 243 238 226; /* #F3EEE2 */
+    --color-border: 228 220 200;        /* #E4DCC8 */
+    --color-text: 26 35 31;             /* #1A231F */
+    --color-text-muted: 88 99 93;       /* #58635D */
+    --color-primary: 20 59 46;          /* #143B2E deep emerald */
+    --color-primary-fg: 250 248 243;    /* #FAF8F3 */
+    --color-accent: 182 141 64;         /* #B68D40 muted gold */
+    --color-accent-fg: 26 35 31;        /* #1A231F */
+    color-scheme: light;
+  }
+
+  /* Dark — low-glare night mutala'ah theme */
+  [data-theme="dark"] {
+    --color-bg: 17 23 21;               /* #111715 */
+    --color-surface: 23 32 29;          /* #17201D */
+    --color-surface-muted: 30 42 38;    /* #1E2A26 */
+    --color-border: 43 59 53;           /* #2B3B35 */
+    --color-text: 232 228 217;          /* #E8E4D9 */
+    --color-text-muted: 156 168 162;    /* #9CA8A2 */
+    --color-primary: 46 125 96;         /* #2E7D60 readable emerald */
+    --color-primary-fg: 250 248 243;    /* #FAF8F3 */
+    --color-accent: 207 166 87;         /* #CFA657 soft gold */
+    --color-accent-fg: 17 23 21;        /* #111715 */
+    color-scheme: dark;
+  }
+
+  /* Sepia — warm manuscript reading theme */
+  [data-theme="sepia"] {
+    --color-bg: 243 234 216;            /* #F3EAD8 */
+    --color-surface: 250 243 229;       /* #FAF3E5 */
+    --color-surface-muted: 233 222 198; /* #E9DEC6 */
+    --color-border: 214 199 169;        /* #D6C7A9 */
+    --color-text: 46 38 26;             /* #2E261A */
+    --color-text-muted: 105 91 69;      /* #695B45 */
+    --color-primary: 29 74 58;          /* #1D4A3A */
+    --color-primary-fg: 250 243 229;    /* #FAF3E5 */
+    --color-accent: 158 115 43;         /* #9E732B deep gold */
+    --color-accent-fg: 250 243 229;     /* #FAF3E5 */
+    color-scheme: light;
+  }
+
+  html {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-text));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-text));
+    font-family: var(--font-jakarta), system-ui, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  /* Keyboard focus that stays visible across all three themes */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-accent) / 0.28);
+    color: rgb(var(--color-text));
+  }
+}
+
+@layer utilities {
+  /* Classical Arabic typography (Amiri), isolated RTL rendering */
+  .font-arabic {
+    font-family: var(--font-amiri), "Traditional Arabic", serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    line-height: 1.9;
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  /* Nastaliq Urdu — generous line-height and padding so ascenders and
+     descending kashida strokes never clip inside line boxes */
+  .font-urdu {
+    font-family: var(--font-urdu), "Jameel Noori Nastaleeq", serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    line-height: 2.35;
+    padding-top: 0.25rem;
+    padding-bottom: 0.35rem;
+  }
+
+  /* Slim reading scrollbars */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-border)) transparent;
+  }
+}

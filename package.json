@@ -1,0 +1,51 @@
+{
+  "name": "dars-e-nizami-lms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Three-Year Dars-e-Nizami LMS \u2014 paired Arabic Matn and Urdu Sharh study platform",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-pdf-worker.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test:prompt2": "node scripts/test_prompt2_auth_r2.cjs",
+    "test:prompt2:smoke": "node scripts/smoke_test_prompt2.mjs",
+    "test:prompt3": "node scripts/test_prompt3_github.cjs",
+    "test:prompt3:smoke": "node scripts/smoke_test_prompt3.mjs",
+    "test:prompt4": "node scripts/test_prompt4_dashboard.cjs",
+    "test:prompt4:smoke": "node scripts/smoke_test_prompt4.mjs",
+    "test:prompt4:browser": "bash scripts/browser_check_prompt4.sh",
+    "test:prompt5": "node scripts/test_prompt5_reader.cjs",
+    "test:prompt5:smoke": "node scripts/smoke_test_prompt5.mjs",
+    "test:prompt5:browser": "bash scripts/browser_check_prompt5.sh",
+    "test:prompt6": "node scripts/test_prompt6_admin.cjs",
+    "test:prompt6:smoke": "node scripts/smoke_test_prompt6.mjs",
+    "test:prompt6:browser": "bash scripts/browser_check_prompt6.sh"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/s3-request-presigner": "^3.750.0",
+    "lucide-react": "^0.460.0",
+    "next": "^14.2.21",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.21",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.7.2"
+  }
+}
