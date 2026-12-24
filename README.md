@@ -133,6 +133,7 @@ Three deliberate architectural decisions:
 │   └── api/
 │       ├── admin/login/route.ts    # GET session status · POST password login
 │       ├── admin/logout/route.ts   # POST session clear
+│       ├── health/route.ts       # GET public health probe + admin-gated config flags
 │       ├── curriculum/route.ts     # GET live syllabus from GitHub + progress
 │       ├── curriculum/book/route.ts    # PATCH book resource edits → commit to main
 │       ├── progress/route.ts       # GET / PATCH study progress on study-data
@@ -147,6 +148,7 @@ Three deliberate architectural decisions:
 │   │                               # PdfDropzoneUploader, BulkUploadModal
 │   └── ui/SyncStatusBadge.tsx      # live sync indicator (Synced/Saving…/Local Only/Sync Error)
 ├── data/dars_e_nizami_curriculum.json   # canonical 35-book syllabus (the "database")
+├── vercel.json                     # study-data branch never triggers Vercel rebuilds
 ├── docs/                           # setup guides + per-prompt verification reports
 ├── lib/
 │   ├── curriculum.ts               # load, flatten, lookup, weighted completion stats
@@ -193,11 +195,13 @@ The app degrades gracefully: with no environment variables, the dashboard serves
 | `npm run test:prompt4` | Unit tests for the dashboard & library helpers (15 checks) |
 | `npm run test:prompt5` | Unit tests for the YouTube embed parser (13 checks) |
 | `npm run test:prompt6` | Unit tests for the admin PDF helpers (15 checks) |
+| `npm run test:prompt7` | Config hardening tests — runtime exports, vercel.json, CSP suite (9 checks) |
 | `node scripts/smoke_test_prompt2.mjs` | Runtime smoke tests for the Prompt 2 APIs (19 checks) |
 | `node scripts/smoke_test_prompt3.mjs` | Runtime smoke tests for the Prompt 3 APIs (15 + 14 checks) |
 | `node scripts/smoke_test_prompt4.mjs` | Runtime smoke tests for the `/` + `/library` pages (20 checks) |
 | `node scripts/smoke_test_prompt5.mjs` | Runtime smoke tests for the `/study/[bookId]` reader (32 checks) |
 | `node scripts/smoke_test_prompt6.mjs` | Runtime smoke tests for the `/admin` portal (22 checks) |
+| `node scripts/smoke_test_prompt7.mjs` | Runtime smoke tests for the health probe + security headers (47 checks) |
 | `bash scripts/browser_check_prompt4.sh` | Hydrated-DOM dashboard check via headless Chromium (10 checks) |
 | `bash scripts/browser_check_prompt5.sh` | Hydrated-DOM study studio check via headless Chromium (13 checks) |
 | `bash scripts/browser_check_prompt6.sh` | Hydrated-DOM admin portal check via headless Chromium (22 checks) |
@@ -267,7 +271,7 @@ Every prompt ships with runnable verification, and the per-prompt reports are co
 - **Unit tests** — server libraries compiled standalone and asserted (session sign/verify round-trips, tamper rejection, R2 key determinism, path-traversal rejection, presign URL shape, config error paths).
 - **Runtime smoke tests** — a real `next start` server exercised end-to-end: login → signed cookie → guarded routes → validation failures → graceful `503`/`5xx` JSON paths with no internal leakage.
 
-Current status: 25 + 33 + 15 + 13 + 15 unit checks, 19 + 15 + 14 + 20 + 32 + 22 runtime checks and 10 + 13 + 22 hydrated-DOM browser checks green, plus a real-repository engine verification (live syllabus read, branch auto-creation, progress commit and read-back) and an end-to-end pdf.js streaming check with a local PDF fixture. Reports: [`docs/PROMPT_1_VERIFICATION.md`](docs/PROMPT_1_VERIFICATION.md) · [`docs/PROMPT_2_VERIFICATION.md`](docs/PROMPT_2_VERIFICATION.md) · [`docs/PROMPT_3_VERIFICATION.md`](docs/PROMPT_3_VERIFICATION.md) · [`docs/PROMPT_4_VERIFICATION.md`](docs/PROMPT_4_VERIFICATION.md) · [`docs/PROMPT_5_VERIFICATION.md`](docs/PROMPT_5_VERIFICATION.md) · [`docs/PROMPT_6_VERIFICATION.md`](docs/PROMPT_6_VERIFICATION.md).
+Current status: 25 + 33 + 15 + 13 + 15 + 9 unit checks, 19 + 15 + 14 + 20 + 32 + 22 + 47 runtime checks and 10 + 13 + 22 hydrated-DOM browser checks green, plus a real-repository engine verification (live syllabus read, branch auto-creation, progress commit and read-back) and an end-to-end pdf.js streaming check with a local PDF fixture. Reports: [`docs/PROMPT_1_VERIFICATION.md`](docs/PROMPT_1_VERIFICATION.md) · [`docs/PROMPT_2_VERIFICATION.md`](docs/PROMPT_2_VERIFICATION.md) · [`docs/PROMPT_3_VERIFICATION.md`](docs/PROMPT_3_VERIFICATION.md) · [`docs/PROMPT_4_VERIFICATION.md`](docs/PROMPT_4_VERIFICATION.md) · [`docs/PROMPT_5_VERIFICATION.md`](docs/PROMPT_5_VERIFICATION.md) · [`docs/PROMPT_6_VERIFICATION.md`](docs/PROMPT_6_VERIFICATION.md).
 
 ## Deployment
 
@@ -291,7 +295,7 @@ This repository is being built prompt-by-prompt against a seven-part master spec
 | 4 | Dashboard, explorer & library | KPI strip, year/semester filters, book cards, `/library` sources + backup export | ✅ Complete |
 | 5 | Dual PDF reader & lecture studio | `/study/[bookId]` split-pane reader (byte-range streaming), Dars player, Takrar notes | ✅ Complete |
 | 6 | Admin book manager & uploader | `/admin` portal, direct-to-R2 dropzones with progress, bulk commit mode | ✅ Complete |
-| 7 | Production deployment & QA | Security headers, health probe, `vercel.json`, end-to-end QA checklist | ⏳ Planned |
+| 7 | Production deployment & QA | Security headers, health probe, `vercel.json`, end-to-end QA checklist | ✅ Complete |
 
 ## Documentation index
 
@@ -303,6 +307,7 @@ This repository is being built prompt-by-prompt against a seven-part master spec
 | [`docs/PROMPT_4_VERIFICATION.md`](docs/PROMPT_4_VERIFICATION.md) | Prompt 4 implementation map + verification results |
 | [`docs/PROMPT_5_VERIFICATION.md`](docs/PROMPT_5_VERIFICATION.md) | Prompt 5 implementation map + verification results |
 | [`docs/PROMPT_6_VERIFICATION.md`](docs/PROMPT_6_VERIFICATION.md) | Prompt 6 implementation map + verification results |
+| [`docs/PROMPT_7_VERIFICATION.md`](docs/PROMPT_7_VERIFICATION.md) | Prompt 7 implementation map + verification results |
 | [`docs/cloudflare-r2-setup.md`](docs/cloudflare-r2-setup.md) | R2 bucket, custom domain, CORS JSON, scoped keys, streaming checks |
 | [`docs/github-backend-setup.md`](docs/github-backend-setup.md) | Fine-grained PAT scoping, `study-data` branch contract, sync verification |
 | [`.env.example`](.env.example) | Annotated environment variable reference |
