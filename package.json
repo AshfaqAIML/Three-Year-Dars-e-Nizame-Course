@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/copy-pdf-worker.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -18,13 +19,22 @@
     "test:prompt3:smoke": "node scripts/smoke_test_prompt3.mjs",
     "test:prompt4": "node scripts/test_prompt4_dashboard.cjs",
     "test:prompt4:smoke": "node scripts/smoke_test_prompt4.mjs",
-    "test:prompt4:browser": "bash scripts/browser_check_prompt4.sh"
+    "test:prompt4:browser": "bash scripts/browser_check_prompt4.sh",
+    "test:prompt5": "node scripts/test_prompt5_reader.cjs",
+    "test:prompt5:smoke": "node scripts/smoke_test_prompt5.mjs",
+    "test:prompt5:browser": "bash scripts/browser_check_prompt5.sh",
+    "test:prompt6": "node scripts/test_prompt6_admin.cjs",
+    "test:prompt6:smoke": "node scripts/smoke_test_prompt6.mjs",
+    "test:prompt6:browser": "bash scripts/browser_check_prompt6.sh",
+    "test:prompt7": "node scripts/test_prompt7_runtime.cjs",
+    "test:prompt7:smoke": "node scripts/smoke_test_prompt7.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.750.0",
     "@aws-sdk/s3-request-presigner": "^3.750.0",
     "lucide-react": "^0.460.0",
     "next": "^14.2.21",
+    "pdfjs-dist": "^4.10.38",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "^5.0.2"
