@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T05:10:40.912Z",
+  "updated_at": "2026-12-25T05:10:43.580Z",
   "books": {
     "y1-s1-sarf-nisab": {
       "status": "in_progress",
       "percent_complete": 10,
       "current_page": 3,
       "completed_lessons": 0,
-      "last_studied_at": "2026-12-25T05:10:40.912Z",
-      "notes": "TD-02 re-verification note — تکرار"
+      "last_studied_at": "2026-12-25T05:10:43.580Z",
+      "notes": ""
     }
   }
 }
