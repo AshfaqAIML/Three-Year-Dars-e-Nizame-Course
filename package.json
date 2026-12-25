@@ -29,7 +29,9 @@
     "test:prompt7": "node scripts/test_prompt7_runtime.cjs",
     "test:prompt7:smoke": "node scripts/smoke_test_prompt7.mjs",
     "test:prompt9": "node scripts/test_prompt9_public.cjs",
-    "test:prompt9:browser": "bash scripts/browser_check_prompt9.sh"
+    "test:prompt9:browser": "bash scripts/browser_check_prompt9.sh",
+    "test:prompt10": "node scripts/test_prompt10_hierarchy.cjs",
+    "migrate:curriculum-v2": "node scripts/migrate_curriculum_v2.cjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.750.0",

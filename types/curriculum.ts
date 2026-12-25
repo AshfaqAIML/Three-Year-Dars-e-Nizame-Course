@@ -103,6 +103,99 @@ export interface CurriculumBook {
   recommended_sources: string[];
   resources: BookResources;
   progress: BookProgress;
+  /* ---------------- v2.0 hierarchy additions (Prompt 10) ----------------
+     All optional so v1-shaped constructors keep compiling; the migration
+     fills them with honest empty defaults (never invented content). */
+  /** Prose description of the book (editorial, filled via the studio). */
+  description?: string;
+  /** Academic level of the book (defaults to its year's equivalent stage). */
+  academic_level?: string;
+  /** Learning objectives of the book (editorial). */
+  learning_objectives?: string[];
+  /** Books that should be studied before this one (editorial). */
+  prerequisite_book_ids?: string[];
+  /** Publication/edition metadata (free text naming the recommended print). */
+  publication_edition?: string;
+  /** Ordered chapters of the book — empty until catalogued (never invented). */
+  chapters?: CurriculumChapter[];
+  /** References from the book level into the sources directory. */
+  chapter_refs?: ChapterReference[];
+}
+
+/* ------------------------------------------------------------------ */
+/* v2.0 hierarchy: Subject → Book → Chapter → Lesson (Prompt 10)       */
+/* ------------------------------------------------------------------ */
+
+/** Script of a lesson block's text. */
+export type LessonLanguage = "ar" | "ur" | "en";
+
+/**
+ * Structured educational content for a lesson — a discriminated block
+ * union. The Prompt 11 lesson editor writes these blocks; the renderer
+ * switches on `type`. Designed for bilingual (Urdu/Arabic) scholarship.
+ */
+export type LessonBlock =
+  | { type: "heading"; text: string; level?: 1 | 2 | 3; language?: LessonLanguage }
+  | { type: "paragraph"; text: string; language?: LessonLanguage }
+  | { type: "arabic_quote"; text: string; source?: string }
+  | { type: "urdu_translation"; text: string }
+  | { type: "list"; ordered: boolean; items: string[]; language?: LessonLanguage }
+  | { type: "table"; headers: string[]; rows: string[][] }
+  | { type: "footnote"; marker: string; text: string }
+  | { type: "reference"; source_id: string; pages?: string; note?: string };
+
+/** A single lesson inside a chapter. IDs are globally unique across books. */
+export interface CurriculumLesson {
+  id: string;
+  order: number;
+  title: string;
+  arabic_title?: string;
+  urdu_title?: string;
+  summary?: string;
+  blocks?: LessonBlock[];
+}
+
+/** A reference into `sources_directory` (by source id) with locator info. */
+export interface ChapterReference {
+  source_id: string;
+  pages?: string;
+  note?: string;
+}
+
+/** An ordered chapter of a classical book, owning its lessons. */
+export interface CurriculumChapter {
+  id: string;
+  order: number;
+  title: string;
+  arabic_title?: string;
+  urdu_title?: string;
+  english_title?: string;
+  introduction?: string;
+  learning_objectives?: string[];
+  lessons?: CurriculumLesson[];
+  references?: ChapterReference[];
+}
+
+/**
+ * A subject of the programme (Sarf, Nahw, Fiqh, …) — the canonical catalog
+ * derived from the actual book placements. `programme_id` is the parent
+ * programme; `years` lists the academic years the subject is taught in
+ * (derived from the syllabus, never invented); `book_ids` are the associated
+ * books. Editorial fields (description, objectives, prerequisites) start
+ * empty and are filled through the content studio.
+ */
+export interface Subject {
+  id: string;
+  arabic_title: string;
+  urdu_title: string;
+  english_title: string;
+  description: string;
+  learning_objectives: string[];
+  programme_id: string;
+  years: number[];
+  book_ids: string[];
+  prerequisite_subject_ids: string[];
+  display_order: number;
 }
 
 export interface CurriculumSemester {
@@ -121,11 +214,20 @@ export interface CurriculumYear {
   semesters: CurriculumSemester[];
 }
 
+/**
+ * The canonical curriculum document (schema v2.0.0).
+ *
+ * v1 added years/semesters/books; v2.0 adds the subject catalog and the
+ * chapter/lesson hierarchy while keeping every v1 field and identifier
+ * unchanged. `subjects` is required — v1 documents are migrated on read by
+ * `ensureCurriculumV2` (lib/curriculum-migration.ts).
+ */
 export interface CurriculumData {
   $schema_version: string;
   program: ProgramMeta;
   sources_directory: SourceDirectoryItem[];
   years: CurriculumYear[];
+  subjects: Subject[];
 }
 
 /* ------------------------------------------------------------------ */

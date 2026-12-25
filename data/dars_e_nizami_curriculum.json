@@ -1,5 +1,5 @@
 {
-  "$schema_version": "1.0.0",
+  "$schema_version": "2.0.0",
   "program": {
     "id": "dars-e-nizami-3yr-hanafi-barelvi",
     "title": "3-Year Intensive Dars-e-Nizami (Hanafi-Barelvi Curriculum)",
@@ -112,7 +112,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s1-nahw-khulasat",
@@ -162,7 +169,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s1-arabic-faiz1",
@@ -204,7 +218,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s1-fiqh-bahar",
@@ -245,7 +266,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s1-aqeedah-tamhid",
@@ -286,7 +314,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s1-tajweed-khulasat",
@@ -328,7 +363,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             }
           ]
         },
@@ -377,7 +419,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s2-nahw-hidayat",
@@ -419,7 +468,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s2-arabic-faiz2",
@@ -460,7 +516,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s2-seerah-mustafa",
@@ -501,7 +564,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s2-fiqh-noor-ul-idah",
@@ -543,7 +613,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s2-mantiq-taysir",
@@ -585,7 +662,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y1-s2-tafsir-kanz-1-10",
@@ -626,7 +710,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Ula & Thaniya (Thanawiyyah Aammah)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             }
           ]
         }
@@ -687,7 +778,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s3-fiqh-quduri",
@@ -729,7 +827,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s3-usul-shashi",
@@ -771,7 +876,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s3-hadith-nawawi",
@@ -813,7 +925,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s3-mantiq-mirqat",
@@ -855,7 +974,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s3-tafsir-kanz-11-20",
@@ -896,7 +1022,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             }
           ]
         },
@@ -945,7 +1078,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s4-balaghah-duroos",
@@ -987,7 +1127,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s4-fiqh-kanz-wiqayah",
@@ -1029,7 +1176,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s4-usul-nur-ul-anwar",
@@ -1071,7 +1225,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s4-usul-hadith-nukhbah",
@@ -1113,7 +1274,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s4-faraid-siraji",
@@ -1155,7 +1323,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y2-s4-tafsir-kanz-21-30",
@@ -1196,7 +1371,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Darja Thalitha, Rabi'a & Khamisa (Thanawiyyah Khassa to early Aliya)",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             }
           ]
         }
@@ -1257,7 +1439,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y3-s5-usul-tafsir-tibyan",
@@ -1299,7 +1488,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y3-s5-fiqh-hidayah",
@@ -1341,7 +1537,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y3-s5-hadith-mishkat",
@@ -1383,13 +1586,20 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y3-s5-aqeedah-nasafiyyah",
               "order": 31,
               "subject": "Aqeedah & Kalam",
-              "subject_slug": "aqeedah",
+              "subject_slug": "aqeedah-kalam",
               "title": "Sharh al-Aqa'id an-Nasafiyyah & Al-Mu'tamad al-Mustanad",
               "arabic_title": "شرح العقائد النسفیہ و المعتمد المستند",
               "author": "Allama Sa'duddin al-Taftazani / Imam Ahmad Raza Khan",
@@ -1425,7 +1635,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y3-s5-balaghah-mukhtasar",
@@ -1467,7 +1684,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             }
           ]
         },
@@ -1516,7 +1740,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y3-s6-hadith-sunan-tahawi",
@@ -1558,7 +1789,14 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             },
             {
               "id": "y3-s6-fiqh-rasm-mufti-fatawa",
@@ -1600,11 +1838,335 @@
                 "completed_lessons": 0,
                 "last_studied_at": null,
                 "notes": ""
-              }
+              },
+              "description": "",
+              "academic_level": "Sadisa, Mawquf Alayh & Condensed Dawrah-e-Hadith",
+              "learning_objectives": [],
+              "prerequisite_book_ids": [],
+              "publication_edition": "",
+              "chapters": [],
+              "chapter_refs": []
             }
           ]
         }
       ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sarf",
+      "arabic_title": "الصرف",
+      "urdu_title": "صرف",
+      "english_title": "Sarf",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1
+      ],
+      "book_ids": [
+        "y1-s1-sarf-nisab",
+        "y1-s2-sarf-ilm-seghah"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 1
+    },
+    {
+      "id": "nahw",
+      "arabic_title": "النحو",
+      "urdu_title": "نحو",
+      "english_title": "Nahw",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1,
+        2
+      ],
+      "book_ids": [
+        "y1-s1-nahw-khulasat",
+        "y1-s2-nahw-hidayat",
+        "y2-s3-nahw-kafiyah",
+        "y2-s4-nahw-sharh-jami"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 2
+    },
+    {
+      "id": "arabic",
+      "arabic_title": "اللغة العربية",
+      "urdu_title": "عربی زبان",
+      "english_title": "Arabic",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1
+      ],
+      "book_ids": [
+        "y1-s1-arabic-faiz1",
+        "y1-s2-arabic-faiz2"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 3
+    },
+    {
+      "id": "fiqh",
+      "arabic_title": "الفقه",
+      "urdu_title": "فقہ",
+      "english_title": "Fiqh",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1,
+        2,
+        3
+      ],
+      "book_ids": [
+        "y1-s1-fiqh-bahar",
+        "y1-s2-fiqh-noor-ul-idah",
+        "y2-s3-fiqh-quduri",
+        "y2-s4-fiqh-kanz-wiqayah",
+        "y3-s5-fiqh-hidayah"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 4
+    },
+    {
+      "id": "aqeedah",
+      "arabic_title": "العقيدة",
+      "urdu_title": "عقیدہ",
+      "english_title": "Aqeedah",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1
+      ],
+      "book_ids": [
+        "y1-s1-aqeedah-tamhid"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 5
+    },
+    {
+      "id": "tajweed",
+      "arabic_title": "التجويد",
+      "urdu_title": "تجوید",
+      "english_title": "Tajweed",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1
+      ],
+      "book_ids": [
+        "y1-s1-tajweed-khulasat"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 6
+    },
+    {
+      "id": "seerah",
+      "arabic_title": "السيرة",
+      "urdu_title": "سیرت",
+      "english_title": "Seerah",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1
+      ],
+      "book_ids": [
+        "y1-s2-seerah-mustafa"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 7
+    },
+    {
+      "id": "mantiq",
+      "arabic_title": "المنطق",
+      "urdu_title": "منطق",
+      "english_title": "Mantiq",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1,
+        2
+      ],
+      "book_ids": [
+        "y1-s2-mantiq-taysir",
+        "y2-s3-mantiq-mirqat"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 8
+    },
+    {
+      "id": "tafsir",
+      "arabic_title": "التفسير",
+      "urdu_title": "تفسیر",
+      "english_title": "Tafsir",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        1,
+        2,
+        3
+      ],
+      "book_ids": [
+        "y1-s2-tafsir-kanz-1-10",
+        "y2-s3-tafsir-kanz-11-20",
+        "y2-s4-tafsir-kanz-21-30",
+        "y3-s5-tafsir-jalalayn"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 9
+    },
+    {
+      "id": "usul-al-fiqh",
+      "arabic_title": "أصول الفقه",
+      "urdu_title": "اصولِ فقہ",
+      "english_title": "Usul al-Fiqh",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        2
+      ],
+      "book_ids": [
+        "y2-s3-usul-shashi",
+        "y2-s4-usul-nur-ul-anwar"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 10
+    },
+    {
+      "id": "hadith",
+      "arabic_title": "Hadith",
+      "urdu_title": "Hadith",
+      "english_title": "Hadith",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        2,
+        3
+      ],
+      "book_ids": [
+        "y2-s3-hadith-nawawi",
+        "y3-s5-hadith-mishkat",
+        "y3-s6-hadith-bukhari-muslim",
+        "y3-s6-hadith-sunan-tahawi"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 11
+    },
+    {
+      "id": "balaghah",
+      "arabic_title": "البلاغة",
+      "urdu_title": "بلاغت",
+      "english_title": "Balaghah",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        2,
+        3
+      ],
+      "book_ids": [
+        "y2-s4-balaghah-duroos",
+        "y3-s5-balaghah-mukhtasar"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 12
+    },
+    {
+      "id": "usul-al-hadith",
+      "arabic_title": "أصول الحديث",
+      "urdu_title": "اصولِ حدیث",
+      "english_title": "Usul al-Hadith",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        2
+      ],
+      "book_ids": [
+        "y2-s4-usul-hadith-nukhbah"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 13
+    },
+    {
+      "id": "faraid",
+      "arabic_title": "الفرائض",
+      "urdu_title": "فرائض",
+      "english_title": "Fiqh (Fara'id)",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        2
+      ],
+      "book_ids": [
+        "y2-s4-faraid-siraji"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 14
+    },
+    {
+      "id": "usul-al-tafsir",
+      "arabic_title": "أصول التفسير",
+      "urdu_title": "اصولِ تفسیر",
+      "english_title": "Usul al-Tafsir",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        3
+      ],
+      "book_ids": [
+        "y3-s5-usul-tafsir-tibyan"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 15
+    },
+    {
+      "id": "aqeedah-kalam",
+      "arabic_title": "العقيدة والكلام",
+      "urdu_title": "عقیدہ و کلام",
+      "english_title": "Aqeedah & Kalam",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        3
+      ],
+      "book_ids": [
+        "y3-s5-aqeedah-nasafiyyah"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 16
+    },
+    {
+      "id": "applied-fiqh",
+      "arabic_title": "الفتوى",
+      "urdu_title": "تطبیقی فقہ و افتاء",
+      "english_title": "Applied Fiqh & Ifta",
+      "description": "",
+      "learning_objectives": [],
+      "programme_id": "dars-e-nizami-3yr-hanafi-barelvi",
+      "years": [
+        3
+      ],
+      "book_ids": [
+        "y3-s6-fiqh-rasm-mufti-fatawa"
+      ],
+      "prerequisite_subject_ids": [],
+      "display_order": 17
     }
   ]
 }

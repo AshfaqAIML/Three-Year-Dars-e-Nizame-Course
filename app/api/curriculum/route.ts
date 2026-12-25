@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
 import { loadCurriculum, redactCurriculumNotes, redactProgressNotes } from "@/lib/curriculum";
+import { ensureCurriculumV2 } from "@/lib/curriculum-migration";
 import {
   CURRICULUM_FILE_PATH,
   PROGRESS_FILE_PATH,
@@ -71,8 +72,12 @@ export async function GET(request: Request): Promise<NextResponse> {
       ? normalizeProgressFile(progressResult.data)
       : { schema_version: "1.0", updated_at: null, books: {} };
 
+    /* The remote file may still be schema v1 — normalize on read so every
+       consumer (dashboard, admin, public API) always receives v2.0. */
+    const curriculumV2 = ensureCurriculumV2(curriculumResult.data);
+
     const mergedCurriculum = mergeProgressIntoCurriculum(
-      curriculumResult.data,
+      curriculumV2,
       normalizedProgress.books
     );
 

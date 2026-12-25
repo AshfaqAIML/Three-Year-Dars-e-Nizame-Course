@@ -24,6 +24,7 @@
   },
   "include": [
     "../lib/github.ts",
+    "../lib/curriculum-migration.ts",
     "../lib/github-merge-client.ts",
     "../lib/curriculum.ts",
     "../lib/sources.ts",

@@ -10,6 +10,7 @@
  * unit-tested outside Next.js.
  */
 import rawCurriculum from "../data/dars_e_nizami_curriculum.json";
+import { validateCurriculumHierarchy } from "./curriculum-migration";
 import type {
   BookProgress,
   CompletionStats,
@@ -135,6 +136,10 @@ export function validateCurriculum(data: CurriculumData): string[] {
       `program.total_books (${program.total_books}) does not match the books found (${bookCount})`
     );
   }
+
+  /* v2.0 hierarchy (Prompt 10): subject catalog, chapter/lesson ID
+     uniqueness, reference integrity. Reported alongside the v1 checks. */
+  problems.push(...validateCurriculumHierarchy(data));
 
   return problems;
 }
