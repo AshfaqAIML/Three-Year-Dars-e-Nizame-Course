@@ -37,7 +37,7 @@ check_ge() {
   fi
 }
 
-agent-browser open "$BASE/" > /dev/null
+agent-browser open "$BASE/dashboard" > /dev/null
 sleep 5 # allow hydration to complete
 
 check "four KPI overview cards render" \
@@ -69,7 +69,7 @@ fi
 agent-browser open "$BASE/library" > /dev/null
 sleep 2
 LIB_H1=$(agent-browser get text "h1" 2>/dev/null)
-if echo "$LIB_H1" | grep -q "Resource Library & Weekly Schedule"; then
+if echo "$LIB_H1" | grep -q "The classical book collection"; then
   PASSED=$((PASSED + 1))
   echo "ok   library page h1 renders"
 else

@@ -143,9 +143,9 @@ export function DashboardClient({ initialCurriculum }: DashboardClientProps) {
     (year: number | null) => {
       setSemesterFilter("all");
       if (year === null) {
-        router.replace("/", { scroll: false });
+        router.replace("/dashboard", { scroll: false });
       } else {
-        router.replace(`/?year=${year}`, { scroll: false });
+        router.replace(`/dashboard?year=${year}`, { scroll: false });
       }
     },
     [router]

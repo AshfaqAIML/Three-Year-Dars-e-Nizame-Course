@@ -371,7 +371,7 @@ export function StudyStudioClient({
         {/* Left: Back + Book Title */}
         <div className="flex min-w-0 items-center gap-2.5">
           <Link
-            href={`/?year=${book.year}`}
+            href={`/dashboard?year=${book.year}`}
             aria-label="Back to curriculum dashboard"
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-foreground hover:bg-surface-muted"
           >

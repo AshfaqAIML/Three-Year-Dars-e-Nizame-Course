@@ -401,3 +401,49 @@ export function buildNavYears(data: CurriculumData): NavYearItem[] {
     };
   });
 }
+
+/* ------------------------------------------------------------------ */
+/* Takrar notes privacy (Prompt 9)                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Returns a copy of a progress map with every book's Takrar `notes` field
+ * emptied. Used by the public read APIs: study notes are personal writing
+ * and must only be returned to the administrator session (TD-02).
+ */
+export function redactProgressNotes(
+  books: Readonly<Record<string, BookProgress>>
+): Record<string, BookProgress> {
+  const redacted: Record<string, BookProgress> = {};
+  for (const [bookId, progress] of Object.entries(books)) {
+    redacted[bookId] =
+      progress.notes && progress.notes.length > 0
+        ? { ...progress, notes: "" }
+        : progress;
+  }
+  return redacted;
+}
+
+/**
+ * Returns a copy of the curriculum tree with every book's Takrar notes
+ * emptied, for unauthenticated API reads. The input is never mutated.
+ */
+export function redactCurriculumNotes(data: CurriculumData): CurriculumData {
+  return {
+    ...data,
+    years: data.years.map((year) => ({
+      ...year,
+      semesters: year.semesters.map((semester) => ({
+        ...semester,
+        books: semester.books.map((book) =>
+          book.progress.notes && book.progress.notes.length > 0
+            ? {
+                ...book,
+                progress: { ...book.progress, notes: "" },
+              }
+            : book
+        ),
+      })),
+    })),
+  };
+}

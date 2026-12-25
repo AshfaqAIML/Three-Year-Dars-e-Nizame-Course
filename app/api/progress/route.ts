@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { requireAdminSession } from "@/lib/auth";
+import { getAdminSession, requireAdminSession } from "@/lib/auth";
+import { redactProgressNotes } from "@/lib/curriculum";
 import {
   GitHubApiError,
   GitHubConfigError,
@@ -236,8 +237,13 @@ function applyProgressUpdates(
  * GET /api/progress
  * Reads mutable user progress from data/progress.json on GITHUB_DATA_BRANCH.
  * Gracefully handles missing data/progress.json and unconfigured local dev environments.
+ *
+ * Takrar notes are personal: only an administrator session receives them;
+ * anonymous readers get every book's notes field redacted (TD-02).
  */
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const isAdmin = (await getAdminSession(request)) !== null;
+
   if (!isGitHubConfigured()) {
     return NextResponse.json(
       {
@@ -278,7 +284,7 @@ export async function GET(): Promise<NextResponse> {
         exists: true,
         branch: config.dataBranch,
         updatedAt: normalized.updated_at,
-        books: normalized.books,
+        books: isAdmin ? normalized.books : redactProgressNotes(normalized.books),
       },
       { status: 200, headers: NO_STORE_HEADERS }
     );

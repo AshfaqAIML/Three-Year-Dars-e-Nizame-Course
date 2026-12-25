@@ -75,9 +75,11 @@ function SidebarNav({ years }: { years: NavYearItem[] }) {
       <ul className="space-y-0.5">
         <li>
           <Link
-            href="/"
+            href="/dashboard"
             onClick={close}
-            className={navLinkClass(pathname === "/" && !searchParams.get("year"))}
+            className={navLinkClass(
+              pathname === "/dashboard" && !searchParams.get("year")
+            )}
           >
             <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden />
             Dashboard
@@ -121,7 +123,7 @@ function SidebarNav({ years }: { years: NavYearItem[] }) {
                 return (
                   <li key={semester.slug}>
                     <Link
-                      href={`/?year=${year.year}&semester=${semester.semester}`}
+                      href={`/dashboard?year=${year.year}&semester=${semester.semester}`}
                       onClick={close}
                       className={`block rounded-lg px-2.5 py-1.5 text-sm transition-colors ${
                         active

@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Noto_Nastaliq_Urdu, Plus_Jakarta_Sans } from "next/font/google";
-import { AppShell } from "@/components/layout/AppShell";
-import {
-  buildNavYears,
-  buildSearchIndex,
-  computeOverallStats,
-  loadCurriculum,
-} from "@/lib/curriculum";
 import "./globals.css";
 
 /* Scholarly typography: UI sans, Arabic (Amiri), Urdu Nastaliq */
@@ -31,14 +24,13 @@ const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
   display: "swap",
 });
 
-const curriculum = loadCurriculum();
-
 export const metadata: Metadata = {
   title: {
-    default: curriculum.program.title,
-    template: `%s | ${curriculum.program.title}`,
+    default: "Dars-e-Nizami — Three-Year Classical Islamic Curriculum",
+    template: "%s | Dars-e-Nizami",
   },
-  description: `Three-year Dars-e-Nizami LMS (${curriculum.program.tradition}) — paired Arabic Matn and Urdu Sharh study, Dars lectures, and Takrar revision tracking.`,
+  description:
+    "A three-year Dars-e-Nizami programme in the Hanafi-Barelvi tradition: 35 classical books across six semesters, paired Arabic Matn and Urdu Sharh study, Dars lectures and Takrar revision — with a complete digital study workspace.",
 };
 
 export const viewport: Viewport = {
@@ -52,15 +44,17 @@ export const viewport: Viewport = {
    flashes the wrong theme. Key must match store/useUiStore.ts. */
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("dars-theme");if(t!=="light"&&t!=="sepia"&&t!=="dark"){t="light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;
 
+/**
+ * Root layout: fonts, theme bootstrap and the document shell only. Page
+ * chrome is decided by the route groups — `app/(site)/layout.tsx` renders the
+ * public website header/footer, `app/(workspace)/layout.tsx` renders the
+ * study-workspace AppShell (top bar, curriculum sidebar, search modal).
+ */
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const years = buildNavYears(curriculum);
-  const books = buildSearchIndex(curriculum);
-  const overall = computeOverallStats(curriculum);
-
   return (
     <html
       lang="en"
@@ -72,15 +66,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <AppShell
-          programTitle={curriculum.program.title}
-          programTradition={curriculum.program.tradition}
-          years={years}
-          books={books}
-          overall={overall}
-        >
-          {children}
-        </AppShell>
+        {children}
       </body>
     </html>
   );

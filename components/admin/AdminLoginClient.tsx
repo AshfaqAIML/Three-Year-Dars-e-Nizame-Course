@@ -173,7 +173,7 @@ export function AdminLoginClient() {
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
-            <span>Return to Curriculum Dashboard</span>
+            <span>Return to the website</span>
           </Link>
         </div>
       </div>

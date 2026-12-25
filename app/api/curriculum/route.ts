@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { loadCurriculum } from "@/lib/curriculum";
+import { getAdminSession } from "@/lib/auth";
+import { loadCurriculum, redactCurriculumNotes, redactProgressNotes } from "@/lib/curriculum";
 import {
   CURRICULUM_FILE_PATH,
   PROGRESS_FILE_PATH,
@@ -20,6 +21,9 @@ export const dynamic = "force-dynamic";
  * Reads live data/dars_e_nizami_curriculum.json from GitHub (with short edge cache
  * or local bundled fallback in dev) and merges user progress from data/progress.json.
  * Pass ?fresh=1 to bypass GitHub fetch cache immediately after an edit.
+ *
+ * Takrar notes are personal: they are only included when the request carries
+ * a valid administrator session; anonymous readers receive them redacted (TD-02).
  */
 export async function GET(request: Request): Promise<NextResponse> {
   const url = new URL(request.url);
@@ -29,8 +33,12 @@ export async function GET(request: Request): Promise<NextResponse> {
     ? { "Cache-Control": "no-store" }
     : { "Cache-Control": "private, max-age=30, stale-while-revalidate=60" };
 
+  const isAdmin = (await getAdminSession(request)) !== null;
+
   if (!isGitHubConfigured()) {
-    const localCurriculum = loadCurriculum();
+    const localCurriculum = isAdmin
+      ? loadCurriculum()
+      : redactCurriculumNotes(loadCurriculum());
     return NextResponse.json(
       {
         curriculum: localCurriculum,
@@ -70,8 +78,10 @@ export async function GET(request: Request): Promise<NextResponse> {
 
     return NextResponse.json(
       {
-        curriculum: mergedCurriculum,
-        progress: normalizedProgress.books,
+        curriculum: isAdmin ? mergedCurriculum : redactCurriculumNotes(mergedCurriculum),
+        progress: isAdmin
+          ? normalizedProgress.books
+          : redactProgressNotes(normalizedProgress.books),
         source: "github",
         branch: config.branch,
         dataBranch: config.dataBranch,
@@ -81,7 +91,9 @@ export async function GET(request: Request): Promise<NextResponse> {
     );
   } catch {
     // Graceful fallback to local bundled syllabus if GitHub is unreachable in dev/outage
-    const localCurriculum = loadCurriculum();
+    const localCurriculum = isAdmin
+      ? loadCurriculum()
+      : redactCurriculumNotes(loadCurriculum());
     return NextResponse.json(
       {
         curriculum: localCurriculum,

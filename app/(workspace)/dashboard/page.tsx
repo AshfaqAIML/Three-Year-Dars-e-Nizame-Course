@@ -17,7 +17,7 @@ function DashboardSkeleton() {
   );
 }
 
-export default function HomePage() {
+export default function DashboardPage() {
   const curriculum = loadCurriculum();
 
   return (
