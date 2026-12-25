@@ -4,8 +4,9 @@
 > Date: 2026-12-25. This run **restores and re-verifies the Prompt 9 work**
 > after a sandbox rollback destroyed the original local commits (the
 > original `bffa4c9`/`c9d8312` chain); the implementation was rebuilt from
-> the session record and re-verified from scratch. Production deployment
-> intentionally remains on the last owner-approved push (ADR-006).
+> the session record and re-verified from scratch. Published to GitHub and
+> production (with Prompt 10) on 2026-12-25 — see the live sweep in
+> PROMPT_10_VERIFICATION.md.
 
 ---
 

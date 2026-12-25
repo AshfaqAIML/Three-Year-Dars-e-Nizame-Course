@@ -1,8 +1,14 @@
 # Prompt 10 Verification — Advanced Curriculum Hierarchy & Data Architecture
 
 > **Advanced Development Series — Prompt 10 implementation & verification.**
-> Date: 2026-12-25. Baseline: Prompt 9 restored (`c9af2ab`). Production
-> deployment intentionally remains on the owner-approved build (ADR-006).
+> Date: 2026-12-25. Baseline: Prompt 9 restored (`c9af2ab`).
+>
+> **Published:** the owner authorised the push on 2026-12-25 — `main` at
+> `d6af5eb` is live on GitHub and (via the GitHub-connected Vercel project) in
+> production at three-year-dars-e-nizame-course.vercel.app: all ten public
+> pages, `/dashboard`, the 308 legacy redirect, anonymous notes redaction,
+> the security-header suite and the live `2.0.0` / 17-subject API all
+> verified against the production URL.
 
 ---
 

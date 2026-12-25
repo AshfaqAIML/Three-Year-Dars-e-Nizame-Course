@@ -17,7 +17,7 @@
 | Storage | Cloudflare R2 via presigned PUT (keys `books/<id>/matn.pdf`, `sharh.pdf`, `past_papers/…`), direct public GET URLs | E2E live test (Prompt 2) |
 | Auth | Single administrator, `ADMIN_PASSWORD` env, HMAC-signed `dars_admin_session` HTTP-only cookie (24 h) | unit suite p2, browser check p6 |
 | Progress | localStorage-first (`dars-study-progress-v1`), admin-only sync to `study-data`, server returns redacted notes to anonymous readers (TD-02 fixed) | unit suite p9 + live differential |
-| Deployment | Vercel (production on the Prompt 7 build per ADR-006; Prompt 8–9 not yet published) | vercel.json, deploy logs |
+| Deployment | Vercel, **GitHub-connected** — pushing `main` auto-deploys; production live on Prompt 10 (`d6af5eb`, published 2026-12-25) | vercel.json, live sweep |
 
 ### 1.1 Route & API inventory (post Prompt 9)
 
